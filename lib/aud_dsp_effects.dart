@@ -18,3 +18,4 @@ export 'src/aud_plate_reverb.dart';
 export 'src/aud_stereo_delay.dart';
 export 'src/aud_tempo_delay.dart';
 export 'src/aud_tremolo.dart';
+export 'src/aud_utility.dart';

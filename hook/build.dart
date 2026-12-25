@@ -86,6 +86,7 @@ const List<String> sources = [
   'src/aud_stereo_delay_node.cpp',
   'src/aud_tempo_delay_node.cpp',
   'src/aud_tremolo_node.cpp',
+  'src/aud_utility_node.cpp',
   'src/third_party/dunne_audio_kit/AdjustableDelayLine.cpp',
   'src/third_party/dunne_audio_kit/StereoDelay.cpp',
   'src/third_party/freeverb/allpass.cpp',

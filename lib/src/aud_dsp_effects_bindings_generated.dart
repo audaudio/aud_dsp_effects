@@ -41,6 +41,10 @@ external int aud_dsp_effects_bench_run(
 @ffi.Native<ffi.Int32 Function(ffi.Pointer<core.AudHostApi>)>()
 external int aud_dsp_effects_register(ffi.Pointer<core.AudHostApi> host);
 
+const int AUD_CUT_SLOPE_12 = 0;
+
+const int AUD_CUT_SLOPE_24 = 1;
+
 const String AUD_DSP_EFFECTS_FREEVERB_TYPE_ID = 'aud.effects.freeverb';
 
 const String AUD_DSP_EFFECTS_LIMITER_TYPE_ID = 'aud.effects.limiter';
@@ -52,6 +56,8 @@ const String AUD_DSP_EFFECTS_STEREO_DELAY_TYPE_ID = 'aud.effects.stereo_delay';
 const String AUD_DSP_EFFECTS_TEMPO_DELAY_TYPE_ID = 'aud.effects.tempo_delay';
 
 const String AUD_DSP_EFFECTS_TREMOLO_TYPE_ID = 'aud.effects.tremolo';
+
+const String AUD_DSP_EFFECTS_UTILITY_TYPE_ID = 'aud.effects.utility';
 
 const int AUD_FREEVERB_NUM_PARAMS = 5;
 
@@ -154,6 +160,30 @@ const int AUD_TREMOLO_PARAM_BYPASS = 2;
 const int AUD_TREMOLO_PARAM_DEPTH = 1;
 
 const int AUD_TREMOLO_PARAM_RATE = 0;
+
+const int AUD_UTILITY_NUM_PARAMS = 11;
+
+const int AUD_UTILITY_PARAM_BYPASS = 10;
+
+const int AUD_UTILITY_PARAM_GAIN = 0;
+
+const int AUD_UTILITY_PARAM_HIGH_CUT = 8;
+
+const int AUD_UTILITY_PARAM_HIGH_CUT_ON = 7;
+
+const int AUD_UTILITY_PARAM_HIGH_CUT_SLOPE = 9;
+
+const int AUD_UTILITY_PARAM_INVERT_LEFT = 1;
+
+const int AUD_UTILITY_PARAM_INVERT_RIGHT = 2;
+
+const int AUD_UTILITY_PARAM_LOW_CUT = 5;
+
+const int AUD_UTILITY_PARAM_LOW_CUT_ON = 4;
+
+const int AUD_UTILITY_PARAM_LOW_CUT_SLOPE = 6;
+
+const int AUD_UTILITY_PARAM_WIDTH = 3;
 
 /// What aud_dsp_effects_bench_run measures: a node of `type_id` prepared for
 /// `sample_rate` and blocks of `frames`, with `channels` input channels and

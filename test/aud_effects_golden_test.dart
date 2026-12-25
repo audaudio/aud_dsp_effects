@@ -124,6 +124,19 @@ void main() {
         AudTremolo.typeId,
         {AudTremolo.rate: 8, AudTremolo.depth: 0.8},
       ),
+      'utility': (
+        AudUtility.typeId,
+        {
+          AudUtility.gain: 3,
+          AudUtility.invertRight: 1,
+          AudUtility.width: 1.5,
+          AudUtility.lowCutOn: 1,
+          AudUtility.lowCut: 200,
+          AudUtility.lowCutSlope: AudUtility.slope24,
+          AudUtility.highCutOn: 1,
+          AudUtility.highCut: 6000,
+        },
+      ),
     };
     for (final MapEntry(key: name, value: (typeId, params)) in cases.entries) {
       test(name, () {

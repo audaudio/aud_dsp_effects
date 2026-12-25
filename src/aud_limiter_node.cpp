@@ -19,14 +19,6 @@ uint32_t limiterLookahead(double sampleRate) {
 // ############################################################################
 // AudLimiterNode
 
-float AudLimiterNode::Decibels::of(float value) {
-  if (value != db) {
-    db = value;
-    linear = static_cast<float>(std::pow(10.0, value / 20.0));
-  }
-  return linear;
-}
-
 AudLimiterNode::AudLimiterNode(const AudNodeDescriptor*, const AudHostApi*)
     : AudEffectNode(kLimiterParams, AUD_LIMITER_NUM_PARAMS) {}
 

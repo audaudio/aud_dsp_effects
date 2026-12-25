@@ -2,12 +2,17 @@
 
 ## Unreleased
 
+### Added
+
+- Add the node aud.effects.utility
+
+It sets the gain, the polarity of each side, the stereo width, a low cut and a high cut
+The filter stage behind the cuts takes the curves of the published cookbook formulas
+Add AudUtility
+
 ### Changed
 
 - Give every effect a bypass
-
-The switch fades over 5 ms with a raised cosine, keeps the latency and stops rendering
-A bypassed node forgets its state
 
 ## 1.0.1 - 2026-12-25
 

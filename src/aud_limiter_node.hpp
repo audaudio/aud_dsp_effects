@@ -90,13 +90,6 @@ class AudLimiterNode : public AudEffectNode {
   uint32_t computeTail() const override { return lookahead_; }
 
  private:
-  // A linear gain of a dB value, computed again only when it changes.
-  struct Decibels {
-    float db = 1e30f;
-    float linear = 1.0f;
-    float of(float value);
-  };
-
   // Pushes the gain `required` of the next frame and returns the minimum
   // of the window.
   float slidingMinimum(float required);
@@ -120,10 +113,10 @@ class AudLimiterNode : public AudEffectNode {
   uint32_t boxPosition_ = 0;
   double boxSum_ = 0;
   // The parameters in their linear form.
-  Decibels gain_;
-  Decibels ceiling_;
-  Decibels ceilingEnd_;
-  Decibels gainEnd_;
+  AudDecibels gain_;
+  AudDecibels ceiling_;
+  AudDecibels ceilingEnd_;
+  AudDecibels gainEnd_;
   float release_ = -1.0f;
   float releaseCoefficient_ = 1.0f;
 };

@@ -60,6 +60,12 @@ void main() {
       params: AudTremolo.params,
       descriptors: AudTremolo.paramDescriptors,
     ),
+    (
+      typeId: AudUtility.typeId,
+      version: AudUtility.version,
+      params: AudUtility.params,
+      descriptors: AudUtility.paramDescriptors,
+    ),
   ];
 
   group('AudDspEffects', () {

@@ -58,6 +58,10 @@ extern "C" {
 // A gain modulated by a sine LFO.
 #define AUD_DSP_EFFECTS_TREMOLO_TYPE_ID "aud.effects.tremolo"
 
+// A gain, the polarity of each side, the stereo width, a low cut and a high
+// cut, in this order; with its defaults it changes nothing.
+#define AUD_DSP_EFFECTS_UTILITY_TYPE_ID "aud.effects.utility"
+
 // ............................................................................
 // Parameters by index; their ids are stable
 
@@ -171,6 +175,40 @@ enum {
   // "bypass": 0 or 1, see above; default 0.
   AUD_TREMOLO_PARAM_BYPASS = 2,
   AUD_TREMOLO_NUM_PARAMS = 3,
+};
+
+// aud.effects.utility
+enum {
+  // "gain": in dB, -24 to 24; default 0.
+  AUD_UTILITY_PARAM_GAIN = 0,
+  // "invert_left", "invert_right": 0 or 1, turns the polarity of the side.
+  AUD_UTILITY_PARAM_INVERT_LEFT = 1,
+  AUD_UTILITY_PARAM_INVERT_RIGHT = 2,
+  // "width": the gain of the difference of the sides, 0 (mono) to 2;
+  // default 1.
+  AUD_UTILITY_PARAM_WIDTH = 3,
+  // "low_cut_on": 0 or 1; takes away what lies below "low_cut".
+  AUD_UTILITY_PARAM_LOW_CUT_ON = 4,
+  // "low_cut": where the cut is 3 dB down in Hz, 20 to 20000; default 80.
+  AUD_UTILITY_PARAM_LOW_CUT = 5,
+  // "low_cut_slope": AUD_CUT_SLOPE_12 or AUD_CUT_SLOPE_24; default 12.
+  AUD_UTILITY_PARAM_LOW_CUT_SLOPE = 6,
+  // "high_cut_on": 0 or 1; takes away what lies above "high_cut".
+  AUD_UTILITY_PARAM_HIGH_CUT_ON = 7,
+  // "high_cut": where the cut is 3 dB down in Hz, 20 to 20000; default
+  // 18000.
+  AUD_UTILITY_PARAM_HIGH_CUT = 8,
+  // "high_cut_slope": AUD_CUT_SLOPE_12 or AUD_CUT_SLOPE_24; default 12.
+  AUD_UTILITY_PARAM_HIGH_CUT_SLOPE = 9,
+  // "bypass": 0 or 1, see above; default 0.
+  AUD_UTILITY_PARAM_BYPASS = 10,
+  AUD_UTILITY_NUM_PARAMS = 11,
+};
+
+// The slopes of a cut: 12 or 24 dB per octave.
+enum {
+  AUD_CUT_SLOPE_12 = 0,
+  AUD_CUT_SLOPE_24 = 1,
 };
 
 // ............................................................................

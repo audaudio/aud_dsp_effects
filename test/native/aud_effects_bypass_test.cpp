@@ -14,7 +14,7 @@
 #include <string>
 #include <vector>
 
-#include "aud_effects_fixture.hpp"
+#include "aud_effects_response.hpp"
 
 using namespace aud_effects_test;
 
@@ -58,16 +58,6 @@ Channels from(const Channels& in, size_t from) {
                      channel.end());
   }
   return out;
-}
-
-// The largest change of the slope between neighbouring frames.
-double largestBend(const std::vector<float>& x, size_t first, size_t last) {
-  double result = 0;
-  for (size_t i = first + 2; i < last; ++i) {
-    result = std::max(
-        result, std::fabs(static_cast<double>(x[i]) - 2.0 * x[i - 1] + x[i - 2]));
-  }
-  return result;
 }
 
 TimedEvent bypassAt(const Instance& node, bool on, size_t frame) {

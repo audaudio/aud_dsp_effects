@@ -21,6 +21,7 @@ void main() {
         AudTempoDelay.typeId,
         AudLimiter.typeId,
         AudTremolo.typeId,
+        AudUtility.typeId,
       ]) {
         test('times $typeId block by block', () {
           final result = AudEffectsBench.measure(
@@ -49,17 +50,19 @@ void main() {
           for (var i = 0; i < 5; i++)
             AudEffectsBench.measure(typeId, blocks: 500, params: params).meanNs,
         ].reduce(min);
-        for (final typeId in [
-          AudFreeverb.typeId,
-          AudPlateReverb.typeId,
-          AudStereoDelay.typeId,
-          AudTempoDelay.typeId,
-          AudLimiter.typeId,
-          AudTremolo.typeId,
+        // Each node at work: some do nothing with their defaults.
+        for (final (typeId, params) in [
+          (AudFreeverb.typeId, <String, double>{}),
+          (AudPlateReverb.typeId, <String, double>{}),
+          (AudStereoDelay.typeId, <String, double>{}),
+          (AudTempoDelay.typeId, <String, double>{}),
+          (AudLimiter.typeId, <String, double>{}),
+          (AudTremolo.typeId, <String, double>{}),
+          (AudUtility.typeId, {AudUtility.lowCutOn: 1.0}),
         ]) {
           expect(
-            fastest(typeId, {'bypass': 1}),
-            lessThan(fastest(typeId, {}) / 10),
+            fastest(typeId, {...params, 'bypass': 1}),
+            lessThan(fastest(typeId, params) / 10),
             reason: typeId,
           );
         }

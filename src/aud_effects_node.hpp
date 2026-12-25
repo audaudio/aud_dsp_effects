@@ -168,6 +168,20 @@ class AudSmoother {
   double coefficient_ = 1.0;
 };
 
+// A linear gain of a value in dB, calculated again only when it changes.
+struct AudDecibels {
+  float db = 1e30f;
+  float linear = 1.0f;
+
+  float of(float value) {
+    if (value != db) {
+      db = value;
+      linear = static_cast<float>(std::pow(10.0, value / 20.0));
+    }
+    return linear;
+  }
+};
+
 // ############################################################################
 // The base of a node
 
@@ -319,6 +333,11 @@ class AudEffectNode : public AudNodeBase {
   int stepOf(uint32_t index) const {
     return static_cast<int>(std::floor(targetOf(index) + 0.5f));
   }
+
+  // The shares of a fade without a click by place, from 0 at place 0 to 1 at
+  // fadeFrames().
+  const float* shares() const { return shares_.data(); }
+  uint32_t fadeFrames() const { return fadeFrames_; }
 
   // Zeros for the prepared largest block: the input of a missing channel.
   const float* silence() const { return silence_.data(); }
@@ -598,6 +617,7 @@ const AudNodeDescriptor& stereoDelayDescriptor();
 const AudNodeDescriptor& tempoDelayDescriptor();
 const AudNodeDescriptor& limiterDescriptor();
 const AudNodeDescriptor& tremoloDescriptor();
+const AudNodeDescriptor& utilityDescriptor();
 
 }  // namespace aud_effects
 

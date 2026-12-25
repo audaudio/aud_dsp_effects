@@ -25,7 +25,7 @@ using namespace aud_effects_test;
 // ############################################################################
 // Registration
 
-AUD_TEST(registers_six_node_types_with_an_engine_once) {
+AUD_TEST(registers_its_node_types_with_an_engine_once) {
   Graph g;
   for (const std::string& id : typeIds()) {
     const AudNodeDescriptor* d = aud_graph_node_type_by_id(g.graph, id.c_str());
