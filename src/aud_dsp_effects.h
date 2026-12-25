@@ -15,6 +15,13 @@
 // stereo input - a mono input feeds both sides - and render stereo; `mix` is
 // a linear crossfade from the dry (0) to the wet signal (1). The limiter
 // takes 1 to 16 channels.
+//
+// The last parameter of every node is "bypass": 1 hands the input through,
+// delayed by the latency of the node, 0 lets the effect work. The change
+// fades over 5 ms without a click, the latency stays the same, and a bypassed
+// node renders nothing and forgets what it held. A node with a latency starts
+// the fade back after that latency. Before the first render and after a reset
+// the switch applies without a fade.
 
 #ifndef AUD_DSP_EFFECTS_H
 #define AUD_DSP_EFFECTS_H
@@ -64,7 +71,9 @@ enum {
   AUD_FREEVERB_PARAM_WIDTH = 2,
   // "mix": dry (0) to wet (1); default 0.25.
   AUD_FREEVERB_PARAM_MIX = 3,
-  AUD_FREEVERB_NUM_PARAMS = 4,
+  // "bypass": 0 or 1, see above; default 0.
+  AUD_FREEVERB_PARAM_BYPASS = 4,
+  AUD_FREEVERB_NUM_PARAMS = 5,
 };
 
 // aud.effects.plate
@@ -81,7 +90,9 @@ enum {
   AUD_PLATE_PARAM_DAMPING = 3,
   // "mix": dry (0) to wet (1); default 0.25.
   AUD_PLATE_PARAM_MIX = 4,
-  AUD_PLATE_NUM_PARAMS = 5,
+  // "bypass": 0 or 1, see above; default 0.
+  AUD_PLATE_PARAM_BYPASS = 5,
+  AUD_PLATE_NUM_PARAMS = 6,
 };
 
 // aud.effects.stereo_delay
@@ -94,7 +105,9 @@ enum {
   AUD_STEREO_DELAY_PARAM_MIX = 2,
   // "ping_pong": 0 or 1; the echoes alternate between the sides.
   AUD_STEREO_DELAY_PARAM_PING_PONG = 3,
-  AUD_STEREO_DELAY_NUM_PARAMS = 4,
+  // "bypass": 0 or 1, see above; default 0.
+  AUD_STEREO_DELAY_PARAM_BYPASS = 4,
+  AUD_STEREO_DELAY_NUM_PARAMS = 5,
 };
 
 // aud.effects.tempo_delay
@@ -108,7 +121,9 @@ enum {
   AUD_TEMPO_DELAY_PARAM_MIX = 2,
   // "ping_pong": 0 or 1; the echoes alternate between the sides.
   AUD_TEMPO_DELAY_PARAM_PING_PONG = 3,
-  AUD_TEMPO_DELAY_NUM_PARAMS = 4,
+  // "bypass": 0 or 1, see above; default 0.
+  AUD_TEMPO_DELAY_PARAM_BYPASS = 4,
+  AUD_TEMPO_DELAY_NUM_PARAMS = 5,
 };
 
 // The note values of the tempo delay, sorted by length; T is a triplet, D a
@@ -142,7 +157,9 @@ enum {
   AUD_LIMITER_PARAM_RELEASE = 1,
   // "gain": the input gain in dB, -24 to 24; default 0.
   AUD_LIMITER_PARAM_GAIN = 2,
-  AUD_LIMITER_NUM_PARAMS = 3,
+  // "bypass": 0 or 1, see above; default 0.
+  AUD_LIMITER_PARAM_BYPASS = 3,
+  AUD_LIMITER_NUM_PARAMS = 4,
 };
 
 // aud.effects.tremolo
@@ -151,7 +168,9 @@ enum {
   AUD_TREMOLO_PARAM_RATE = 0,
   // "depth": 0 to 1; default 0.5.
   AUD_TREMOLO_PARAM_DEPTH = 1,
-  AUD_TREMOLO_NUM_PARAMS = 2,
+  // "bypass": 0 or 1, see above; default 0.
+  AUD_TREMOLO_PARAM_BYPASS = 2,
+  AUD_TREMOLO_NUM_PARAMS = 3,
 };
 
 // ............................................................................

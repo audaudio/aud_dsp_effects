@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Give every effect a bypass
+
+The switch fades over 5 ms with a raised cosine, keeps the latency and stops rendering
+A bypassed node forgets its state
+
 ## 1.0.1 - 2026-12-25
 
 ### Changed
@@ -33,6 +42,7 @@
 
 - Upgrade the git dependencies to their published versions
 
+
 ## 0.3.0 - 2026-10-28
 
 ### Changed
@@ -64,6 +74,7 @@
 - Drop the lock file of the example, the package lock covers it
 
 - Keep test within the test_api that flutter_test pins
+
 
 ## 0.2.4 - 2026-10-24
 

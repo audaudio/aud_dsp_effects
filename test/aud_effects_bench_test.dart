@@ -4,6 +4,8 @@
 // Use of this source code is governed by terms that can be
 // found in the LICENSE file in the root of this package.
 
+import 'dart:math';
+
 import 'package:aud_audio_core/aud_audio_core.dart';
 import 'package:aud_dsp_effects/aud_dsp_effects_ffi.dart';
 import 'package:aud_dsp_effects/testing.dart';
@@ -40,6 +42,28 @@ void main() {
           expect(result.meanShare, lessThan(0.5));
         });
       }
+
+      test('shows that a bypassed node costs next to nothing', () {
+        // The fastest of five runs: another process may slow one down.
+        double fastest(String typeId, Map<String, double> params) => [
+          for (var i = 0; i < 5; i++)
+            AudEffectsBench.measure(typeId, blocks: 500, params: params).meanNs,
+        ].reduce(min);
+        for (final typeId in [
+          AudFreeverb.typeId,
+          AudPlateReverb.typeId,
+          AudStereoDelay.typeId,
+          AudTempoDelay.typeId,
+          AudLimiter.typeId,
+          AudTremolo.typeId,
+        ]) {
+          expect(
+            fastest(typeId, {'bypass': 1}),
+            lessThan(fastest(typeId, {}) / 10),
+            reason: typeId,
+          );
+        }
+      });
 
       test('sets the parameters and takes a mono input', () {
         final result = AudEffectsBench.measure(

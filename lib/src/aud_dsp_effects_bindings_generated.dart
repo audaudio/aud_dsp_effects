@@ -53,7 +53,9 @@ const String AUD_DSP_EFFECTS_TEMPO_DELAY_TYPE_ID = 'aud.effects.tempo_delay';
 
 const String AUD_DSP_EFFECTS_TREMOLO_TYPE_ID = 'aud.effects.tremolo';
 
-const int AUD_FREEVERB_NUM_PARAMS = 4;
+const int AUD_FREEVERB_NUM_PARAMS = 5;
+
+const int AUD_FREEVERB_PARAM_BYPASS = 4;
 
 const int AUD_FREEVERB_PARAM_DAMPING = 1;
 
@@ -63,7 +65,9 @@ const int AUD_FREEVERB_PARAM_ROOM_SIZE = 0;
 
 const int AUD_FREEVERB_PARAM_WIDTH = 2;
 
-const int AUD_LIMITER_NUM_PARAMS = 3;
+const int AUD_LIMITER_NUM_PARAMS = 4;
+
+const int AUD_LIMITER_PARAM_BYPASS = 3;
 
 const int AUD_LIMITER_PARAM_CEILING = 0;
 
@@ -71,9 +75,11 @@ const int AUD_LIMITER_PARAM_GAIN = 2;
 
 const int AUD_LIMITER_PARAM_RELEASE = 1;
 
-const int AUD_PLATE_NUM_PARAMS = 5;
+const int AUD_PLATE_NUM_PARAMS = 6;
 
 const int AUD_PLATE_PARAM_BANDWIDTH = 1;
+
+const int AUD_PLATE_PARAM_BYPASS = 5;
 
 const int AUD_PLATE_PARAM_DAMPING = 3;
 
@@ -83,7 +89,9 @@ const int AUD_PLATE_PARAM_MIX = 4;
 
 const int AUD_PLATE_PARAM_PRE_DELAY = 0;
 
-const int AUD_STEREO_DELAY_NUM_PARAMS = 4;
+const int AUD_STEREO_DELAY_NUM_PARAMS = 5;
+
+const int AUD_STEREO_DELAY_PARAM_BYPASS = 4;
 
 const int AUD_STEREO_DELAY_PARAM_FEEDBACK = 1;
 
@@ -127,7 +135,9 @@ const int AUD_TEMPO_DELAY_DIVISION_8T = 4;
 
 const int AUD_TEMPO_DELAY_NUM_DIVISIONS = 16;
 
-const int AUD_TEMPO_DELAY_NUM_PARAMS = 4;
+const int AUD_TEMPO_DELAY_NUM_PARAMS = 5;
+
+const int AUD_TEMPO_DELAY_PARAM_BYPASS = 4;
 
 const int AUD_TEMPO_DELAY_PARAM_DIVISION = 0;
 
@@ -137,7 +147,9 @@ const int AUD_TEMPO_DELAY_PARAM_MIX = 2;
 
 const int AUD_TEMPO_DELAY_PARAM_PING_PONG = 3;
 
-const int AUD_TREMOLO_NUM_PARAMS = 2;
+const int AUD_TREMOLO_NUM_PARAMS = 3;
+
+const int AUD_TREMOLO_PARAM_BYPASS = 2;
 
 const int AUD_TREMOLO_PARAM_DEPTH = 1;
 

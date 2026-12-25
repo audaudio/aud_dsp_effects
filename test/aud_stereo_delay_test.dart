@@ -58,6 +58,7 @@ void main() {
           AudStereoDelay.feedback: bindings.AUD_STEREO_DELAY_PARAM_FEEDBACK,
           AudStereoDelay.mix: bindings.AUD_STEREO_DELAY_PARAM_MIX,
           AudStereoDelay.pingPong: bindings.AUD_STEREO_DELAY_PARAM_PING_PONG,
+          AudStereoDelay.bypass: bindings.AUD_STEREO_DELAY_PARAM_BYPASS,
         },
       );
     });

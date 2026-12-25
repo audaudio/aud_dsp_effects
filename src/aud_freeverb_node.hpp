@@ -33,6 +33,7 @@ constexpr AudParamDescriptor kFreeverbParams[AUD_FREEVERB_NUM_PARAMS] = {
      kRamped, 0, 0},
     {sizeof(AudParamDescriptor), "mix", "Mix", "", 0.0f, 1.0f, 0.25f, kRamped,
      0, 0},
+    kBypassParam,
 };
 
 // One instance of aud.effects.freeverb.

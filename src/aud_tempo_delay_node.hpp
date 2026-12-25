@@ -34,6 +34,7 @@ constexpr AudParamDescriptor kTempoDelayParams[AUD_TEMPO_DELAY_NUM_PARAMS] = {
      0, 0},
     {sizeof(AudParamDescriptor), "ping_pong", "Ping-pong", "", 0.0f, 1.0f, 0.0f,
      kBoolean, 0, 0},
+    kBypassParam,
 };
 
 // The length of each division in quarter notes (AUD_TEMPO_DELAY_DIVISION_*),

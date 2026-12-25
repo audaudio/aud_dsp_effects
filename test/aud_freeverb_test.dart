@@ -46,6 +46,7 @@ void main() {
           AudFreeverb.damping: bindings.AUD_FREEVERB_PARAM_DAMPING,
           AudFreeverb.width: bindings.AUD_FREEVERB_PARAM_WIDTH,
           AudFreeverb.mix: bindings.AUD_FREEVERB_PARAM_MIX,
+          AudFreeverb.bypass: bindings.AUD_FREEVERB_PARAM_BYPASS,
         },
       );
     });

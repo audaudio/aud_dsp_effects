@@ -25,6 +25,7 @@ constexpr AudParamDescriptor kTremoloParams[AUD_TREMOLO_NUM_PARAMS] = {
      kRamped, 0, 0},
     {sizeof(AudParamDescriptor), "depth", "Depth", "", 0.0f, 1.0f, 0.5f,
      kRamped, 0, 0},
+    kBypassParam,
 };
 
 // One instance of aud.effects.tremolo.

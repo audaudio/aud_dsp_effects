@@ -27,8 +27,12 @@ abstract final class AudTremolo {
   /// The depth of the modulation, 0 to 1; default 0.5.
   static const String depth = 'depth';
 
+  /// Whether the node hands its input through, 0 or 1; default 0. The switch
+  /// fades over 5 ms and keeps the latency; a bypassed node forgets its state.
+  static const String bypass = 'bypass';
+
   /// The parameter ids in the order of their indices.
-  static const List<String> params = [rate, depth];
+  static const List<String> params = [rate, depth, bypass];
 
   /// The parameters as the node declares them, in the order of their
   /// indices: ranges, defaults and flags.
@@ -48,5 +52,6 @@ abstract final class AudTremolo {
       defaultValue: 0.5,
       ramped: true,
     ),
+    AudParamDescriptor(id: bypass, name: 'Bypass', boolean: true),
   ];
 }

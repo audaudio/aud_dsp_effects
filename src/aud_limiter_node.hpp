@@ -48,13 +48,14 @@ constexpr AudParamDescriptor kLimiterParams[AUD_LIMITER_NUM_PARAMS] = {
      kRamped, 0, 0},
     {sizeof(AudParamDescriptor), "gain", "Gain", "dB", -24.0f, 24.0f, 0.0f,
      kRamped, 0, 0},
+    kBypassParam,
 };
 
 // The look-ahead in seconds.
 constexpr double kLookaheadSeconds = 0.0015;
 
 // The most channels the limiter takes.
-constexpr uint32_t kLimiterMaxChannels = 16;
+constexpr uint32_t kLimiterMaxChannels = kMaxChannels;
 
 // The buses of the limiter: 1 to 16 channels.
 constexpr AudBusDescriptor kLimiterInputs[] = {
@@ -75,10 +76,11 @@ class AudLimiterNode : public AudEffectNode {
   // Creates a node with the parameters at their defaults.
   AudLimiterNode(const AudNodeDescriptor* descriptor, const AudHostApi* host);
 
-  // [control] The look-ahead in frames, by which the node delays.
-  uint32_t latency() const override { return lookahead_; }
-
  protected:
+  // The look-ahead, by which the node delays.
+  uint32_t latencyAt(double sampleRate) const override {
+    return limiterLookahead(sampleRate);
+  }
   int32_t allocate(const AudPrepareInfo& info, uint32_t inputs,
                    uint32_t outputs) override;
   void clear() override;

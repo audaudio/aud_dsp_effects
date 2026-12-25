@@ -39,8 +39,12 @@ abstract final class AudFreeverb {
   /// The crossfade from the dry (0) to the wet signal (1); default 0.25.
   static const String mix = 'mix';
 
+  /// Whether the node hands its input through, 0 or 1; default 0. The switch
+  /// fades over 5 ms and keeps the latency; a bypassed node forgets its state.
+  static const String bypass = 'bypass';
+
   /// The parameter ids in the order of their indices.
-  static const List<String> params = [roomSize, damping, width, mix];
+  static const List<String> params = [roomSize, damping, width, mix, bypass];
 
   /// The parameters as the node declares them, in the order of their
   /// indices: ranges, defaults and flags.
@@ -59,5 +63,6 @@ abstract final class AudFreeverb {
     ),
     AudParamDescriptor(id: width, name: 'Width', defaultValue: 1, ramped: true),
     AudParamDescriptor(id: mix, name: 'Mix', defaultValue: 0.25, ramped: true),
+    AudParamDescriptor(id: bypass, name: 'Bypass', boolean: true),
   ];
 }

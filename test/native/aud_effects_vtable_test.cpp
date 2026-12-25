@@ -197,6 +197,8 @@ AUD_TEST(clamps_values_out_of_range_and_no_numbers) {
     for (float value : {-1e9f, 1e9f, std::nanf(""), INFINITY, -INFINITY}) {
       Instance node(id);
       for (uint32_t p = 0; p < node.type->num_params; ++p) {
+        // A bypassed node renders nothing that could go wrong.
+        if (std::string(node.type->params[p].id) == "bypass") continue;
         node.set(node.type->params[p].id, value);
       }
       const Channels out = node.renderSignal(chord(9600, 0.5f));

@@ -37,6 +37,7 @@ constexpr AudParamDescriptor kStereoDelayParams[AUD_STEREO_DELAY_NUM_PARAMS] =
          kRamped, 0, 0},
         {sizeof(AudParamDescriptor), "ping_pong", "Ping-pong", "", 0.0f, 1.0f,
          0.0f, kBoolean, 0, 0},
+        kBypassParam,
 };
 
 // The shortest delay of both delay nodes in seconds.
