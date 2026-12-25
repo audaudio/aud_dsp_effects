@@ -14,9 +14,9 @@
 
 - Give every effect a bypass
 - Describe the strip effects and show them in the example
+- Drop a sample that is no number in the filters
 
-README, notices and index name the new nodes and the bypass
-The example has a page with a channel strip and the curve of its equalizer
+It stayed in the state of the equalizer and the utility, which were broken from then on
 
 ## 1.0.1 - 2026-12-25
 

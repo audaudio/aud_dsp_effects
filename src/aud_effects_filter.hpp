@@ -275,8 +275,11 @@ class AudFilterStage {
     from_[s] = to;
   }
 
-  // `x`, or 0 when it is far below what a sample holds.
-  static double settle(double x) { return std::fabs(x) < 1e-15 ? 0.0 : x; }
+  // `x`, or 0 when it is far below what a sample holds or no number: a
+  // broken sample must not stay in the filter.
+  static double settle(double x) {
+    return std::isfinite(x) && std::fabs(x) >= 1e-15 ? x : 0.0;
+  }
 
   AudFilterSetting held_;
   AudFilterFactors from_[2];

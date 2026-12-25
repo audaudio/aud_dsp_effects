@@ -254,3 +254,24 @@ AUD_TEST(eq_renders_all_bands_at_every_block_size) {
   AUD_CHECK(allFinite(a));
   AUD_CHECK(largestDifference(a, b) <= 1e-6);
 }
+
+AUD_TEST(filters_forget_a_sample_that_is_no_number) {
+  std::vector<float> broken = chord(4800, 0.25f);
+  broken[1000] = std::nanf("");
+  broken[2000] = INFINITY;
+  const std::vector<float> whole = chord(4800, 0.25f);
+  Instance eq(AUD_DSP_EFFECTS_EQ_TYPE_ID);
+  for (int band = 0; band < AUD_EQ_NUM_BANDS; ++band) {
+    setBand(eq, band, {band % 6, 1000.0f, 3.0f, 1.0f});
+  }
+  Instance utility(AUD_DSP_EFFECTS_UTILITY_TYPE_ID);
+  utility.set("low_cut_on", 1.0f);
+  utility.set("high_cut_on", 1.0f);
+  Instance saturation(AUD_DSP_EFFECTS_SATURATION_TYPE_ID);
+  for (Instance* node : {&eq, &utility, &saturation}) {
+    node->renderSignal(broken);
+    const Channels out = node->renderSignal(whole);
+    AUD_CHECK(allFinite(out));
+    AUD_CHECK(peak(out[0]) > 0.001f);
+  }
+}
