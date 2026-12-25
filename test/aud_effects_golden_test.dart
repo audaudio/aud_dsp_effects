@@ -137,6 +137,22 @@ void main() {
           AudUtility.highCut: 6000,
         },
       ),
+      'eq': (
+        AudEqualizer.typeId,
+        AudEqualizer.paramsOf(const [
+          AudEqBand(type: AudEqBandType.lowCut, frequency: 60),
+          AudEqBand(type: AudEqBandType.lowShelf, frequency: 250, gain: -6),
+          AudEqBand(
+            type: AudEqBandType.peak,
+            frequency: 330,
+            gain: 9,
+            quality: 4,
+          ),
+          AudEqBand(type: AudEqBandType.notch, frequency: 1000, quality: 2),
+          AudEqBand(type: AudEqBandType.highShelf, frequency: 4000, gain: 6),
+          AudEqBand(type: AudEqBandType.highCut, frequency: 12000),
+        ]),
+      ),
     };
     for (final MapEntry(key: name, value: (typeId, params)) in cases.entries) {
       test(name, () {

@@ -90,6 +90,13 @@ inline float clampTo(float value, float low, float high) {
   return value < low ? low : (value > high ? high : value);
 }
 
+// `value` within the range of the parameter `d`; a value that is no number
+// counts as the default.
+inline float clampedTo(const AudParamDescriptor& d, float value) {
+  if (std::isnan(value)) return d.default_value;
+  return clampTo(value, d.min_value, d.max_value);
+}
+
 // `frames` rounded up and capped at kMaxTailSeconds at `sampleRate`.
 inline uint32_t tailFrames(double frames, double sampleRate) {
   const double cap = std::ceil(kMaxTailSeconds * sampleRate);
@@ -356,9 +363,7 @@ class AudEffectNode : public AudNodeBase {
 
   // `value` clamped to the range of parameter `index`.
   float clamped(uint32_t index, float value) const {
-    const AudParamDescriptor& d = params_[index];
-    if (std::isnan(value)) return d.default_value;
-    return clampTo(value, d.min_value, d.max_value);
+    return clampedTo(params_[index], value);
   }
 
   void renderRange(const AudProcessContext& context, uint32_t offset,
@@ -618,6 +623,7 @@ const AudNodeDescriptor& tempoDelayDescriptor();
 const AudNodeDescriptor& limiterDescriptor();
 const AudNodeDescriptor& tremoloDescriptor();
 const AudNodeDescriptor& utilityDescriptor();
+const AudNodeDescriptor& eqDescriptor();
 
 }  // namespace aud_effects
 

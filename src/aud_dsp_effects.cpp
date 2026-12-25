@@ -19,6 +19,7 @@ AUD_EXPORT int32_t aud_dsp_effects_register(const AudHostApi* host) {
       &aud_effects::stereoDelayDescriptor(), &aud_effects::tempoDelayDescriptor(),
       &aud_effects::limiterDescriptor(),    &aud_effects::tremoloDescriptor(),
       &aud_effects::utilityDescriptor(),
+      &aud_effects::eqDescriptor(),
   };
   for (const AudNodeDescriptor* type : types) {
     const int32_t result = host->register_node_type(host->host, type);

@@ -62,6 +62,10 @@ extern "C" {
 // cut, in this order; with its defaults it changes nothing.
 #define AUD_DSP_EFFECTS_UTILITY_TYPE_ID "aud.effects.utility"
 
+// Eight filters in a row, each a cut, a shelf, a peak or a notch with a
+// switch of its own; with its defaults it changes nothing.
+#define AUD_DSP_EFFECTS_EQ_TYPE_ID "aud.effects.eq"
+
 // ............................................................................
 // Parameters by index; their ids are stable
 
@@ -210,6 +214,52 @@ enum {
   AUD_CUT_SLOPE_12 = 0,
   AUD_CUT_SLOPE_24 = 1,
 };
+
+// aud.effects.eq: the parameters of band 0 to 7 follow each other, the index
+// is band * AUD_EQ_PARAMS_PER_BAND + AUD_EQ_PARAM_*, and the ids end with the
+// number of the band: "on0", "type0", "frequency0", "gain0", "quality0",
+// "on1" and so on.
+enum {
+  // "on0": 0 or 1; default 0. A band that is off costs nothing.
+  AUD_EQ_PARAM_ON = 0,
+  // "type0": one of AUD_EQ_TYPE_*; by default a low cut, a low shelf, four
+  // peaks, a high shelf and a high cut.
+  AUD_EQ_PARAM_TYPE = 1,
+  // "frequency0": in Hz, 20 to 20000; by default 40, 120, 300, 800, 2000,
+  // 5000, 8000 and 18000.
+  AUD_EQ_PARAM_FREQUENCY = 2,
+  // "gain0": in dB, -18 to 18; default 0. The cuts and the notch ignore it.
+  AUD_EQ_PARAM_GAIN = 3,
+  // "quality0": 0.1 to 10; default 0.7071.
+  AUD_EQ_PARAM_QUALITY = 4,
+  AUD_EQ_PARAMS_PER_BAND = 5,
+  AUD_EQ_NUM_BANDS = 8,
+  // "bypass": 0 or 1, see above; default 0.
+  AUD_EQ_PARAM_BYPASS = 40,
+  AUD_EQ_NUM_PARAMS = 41,
+};
+
+// The types of a band. A cut falls by 12 dB per octave.
+enum {
+  AUD_EQ_TYPE_LOW_CUT = 0,
+  AUD_EQ_TYPE_LOW_SHELF = 1,
+  AUD_EQ_TYPE_PEAK = 2,
+  AUD_EQ_TYPE_NOTCH = 3,
+  AUD_EQ_TYPE_HIGH_SHELF = 4,
+  AUD_EQ_TYPE_HIGH_CUT = 5,
+  AUD_EQ_NUM_TYPES = 6,
+};
+
+// [any] Fills `decibels` with the gain of an equalizer at `count`
+// `frequencies` in Hz, at least -200 dB: the curve of the node, without a
+// node. `values` holds the parameters of its first bands in the order of
+// their indices, `num_values` a multiple of AUD_EQ_PARAMS_PER_BAND; the bands
+// it leaves out are off, and a value out of range counts like in the node.
+// Allocates nothing and does not block. AUD_OK, or AUD_ERROR_INVALID_ARGUMENT
+// for a missing array, another number of values or a sample rate that is none.
+AUD_EXPORT int32_t aud_dsp_effects_eq_response(
+    const float* values, uint32_t num_values, double sample_rate,
+    const float* frequencies, uint32_t count, float* decibels);
 
 // ............................................................................
 // Registration

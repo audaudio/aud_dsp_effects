@@ -5,10 +5,11 @@
 ### Added
 
 - Add the node aud.effects.utility
+- Add the node aud.effects.eq and its curve
 
-It sets the gain, the polarity of each side, the stereo width, a low cut and a high cut
-The filter stage behind the cuts takes the curves of the published cookbook formulas
-Add AudUtility
+Eight bands, each a low cut, low shelf, peak, notch, high shelf or high cut
+aud_dsp_effects_eq_response and AudEqualizerResponse calculate the curve of a setting without a node
+Add AudEqualizer, AudEqBand and AudEqBandType
 
 ### Changed
 

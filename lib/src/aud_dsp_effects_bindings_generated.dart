@@ -36,6 +36,32 @@ external int aud_dsp_effects_bench_run(
   ffi.Pointer<AudEffectsBenchResult> result,
 );
 
+/// [any] Fills `decibels` with the gain of an equalizer at `count`
+/// `frequencies` in Hz, at least -200 dB: the curve of the node, without a
+/// node. `values` holds the parameters of its first bands in the order of
+/// their indices, `num_values` a multiple of AUD_EQ_PARAMS_PER_BAND; the bands
+/// it leaves out are off, and a value out of range counts like in the node.
+/// Allocates nothing and does not block. AUD_OK, or AUD_ERROR_INVALID_ARGUMENT
+/// for a missing array, another number of values or a sample rate that is none.
+@ffi.Native<
+  ffi.Int32 Function(
+    ffi.Pointer<ffi.Float>,
+    ffi.Uint32,
+    ffi.Double,
+    ffi.Pointer<ffi.Float>,
+    ffi.Uint32,
+    ffi.Pointer<ffi.Float>,
+  )
+>()
+external int aud_dsp_effects_eq_response(
+  ffi.Pointer<ffi.Float> values,
+  int num_values,
+  double sample_rate,
+  ffi.Pointer<ffi.Float> frequencies,
+  int count,
+  ffi.Pointer<ffi.Float> decibels,
+);
+
 /// [control] Registers the node types with the host api of an engine; AUD_OK
 /// or the first error code. An AudRegisterFunction.
 @ffi.Native<ffi.Int32 Function(ffi.Pointer<core.AudHostApi>)>()
@@ -44,6 +70,8 @@ external int aud_dsp_effects_register(ffi.Pointer<core.AudHostApi> host);
 const int AUD_CUT_SLOPE_12 = 0;
 
 const int AUD_CUT_SLOPE_24 = 1;
+
+const String AUD_DSP_EFFECTS_EQ_TYPE_ID = 'aud.effects.eq';
 
 const String AUD_DSP_EFFECTS_FREEVERB_TYPE_ID = 'aud.effects.freeverb';
 
@@ -58,6 +86,38 @@ const String AUD_DSP_EFFECTS_TEMPO_DELAY_TYPE_ID = 'aud.effects.tempo_delay';
 const String AUD_DSP_EFFECTS_TREMOLO_TYPE_ID = 'aud.effects.tremolo';
 
 const String AUD_DSP_EFFECTS_UTILITY_TYPE_ID = 'aud.effects.utility';
+
+const int AUD_EQ_NUM_BANDS = 8;
+
+const int AUD_EQ_NUM_PARAMS = 41;
+
+const int AUD_EQ_NUM_TYPES = 6;
+
+const int AUD_EQ_PARAMS_PER_BAND = 5;
+
+const int AUD_EQ_PARAM_BYPASS = 40;
+
+const int AUD_EQ_PARAM_FREQUENCY = 2;
+
+const int AUD_EQ_PARAM_GAIN = 3;
+
+const int AUD_EQ_PARAM_ON = 0;
+
+const int AUD_EQ_PARAM_QUALITY = 4;
+
+const int AUD_EQ_PARAM_TYPE = 1;
+
+const int AUD_EQ_TYPE_HIGH_CUT = 5;
+
+const int AUD_EQ_TYPE_HIGH_SHELF = 4;
+
+const int AUD_EQ_TYPE_LOW_CUT = 0;
+
+const int AUD_EQ_TYPE_LOW_SHELF = 1;
+
+const int AUD_EQ_TYPE_NOTCH = 3;
+
+const int AUD_EQ_TYPE_PEAK = 2;
 
 const int AUD_FREEVERB_NUM_PARAMS = 5;
 

@@ -68,6 +68,7 @@ void main() {
       for (final (library, className) in [
         (effectsLibrary, 'AudDspEffects'),
         (benchLibrary, 'AudEffectsBench'),
+        (responseLibrary, 'AudEqualizerResponse'),
       ]) {
         final file = await Isolate.resolvePackageUri(Uri.parse(library));
         final source = await File.fromUri(file!).readAsString();
