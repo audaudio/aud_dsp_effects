@@ -63,6 +63,21 @@ license-003):
   code after D. Giannoulis, M. Massberg and J. D. Reiss, "Digital Dynamic
   Range Compressor Design - A Tutorial and Analysis", J. Audio Eng. Soc.
   60(6), 2012, and U. Zoelzer, DAFX, chapter 4. MIT, as the package.
+- `../aud_compressor_node.hpp`, `../aud_compressor_node.cpp`,
+  `../aud_dynamics.hpp`: Audanika's own code after the same paper of
+  Giannoulis, Massberg and Reiss. MIT, as the package.
+- `../aud_gate_node.hpp`, `../aud_gate_node.cpp`: Audanika's own code. MIT,
+  as the package.
+- `../aud_effects_filter.hpp`, `../aud_eq_node.hpp`, `../aud_eq_node.cpp`,
+  `../aud_utility_node.hpp`, `../aud_utility_node.cpp`: Audanika's own code.
+  The filters take the structure of A. Simper, "Linear Trapezoidal
+  Integrated State Variable Filter With Low Noise Optimisation", Cytomic,
+  2011, and the curves of R. Bristow-Johnson, "Cookbook formulae for audio
+  EQ biquad filter coefficients". MIT, as the package.
+- `../aud_saturation_node.hpp`, `../aud_saturation_node.cpp`,
+  `../aud_oversampler.hpp`: Audanika's own code; the filter is a sinc under
+  the window of J. F. Kaiser, calculated when a node is created, not taken
+  from a table. MIT, as the package.
 - The other nodes - the tremolo, the tempo delay's logic over the vendored
   delay lines - and the bench are Audanika's own code. MIT, as the package.
 - No Faust-generated code, no Soundpipe module and no code under the LGPL

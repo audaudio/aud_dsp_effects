@@ -10,13 +10,13 @@
 - Add the node aud.effects.gate
 - Add the node aud.effects.saturation
 
-The hyperbolic tangent at four times the sample rate, with a latency of 30 frames the node reports
-Its dry signal is as late, so a mix does not comb
-Add AudSaturation
-
 ### Changed
 
 - Give every effect a bypass
+- Describe the strip effects and show them in the example
+
+README, notices and index name the new nodes and the bypass
+The example has a page with a channel strip and the curve of its equalizer
 
 ## 1.0.1 - 2026-12-25
 

@@ -6,7 +6,8 @@
 
 /// The effect nodes of the Audanika Audio Engine, platform-neutral: the
 /// type ids, parameter ids, ranges and defaults of Freeverb, the plate
-/// reverb, the stereo and the tempo delay, the limiter and the tremolo.
+/// reverb, the stereo and the tempo delay, the limiter, the tremolo, the
+/// utility, the equalizer, the gate, the compressor and the saturation.
 /// Imports no `dart:ffi`, so it compiles for the web (web-001);
 /// `aud_dsp_effects_ffi.dart` registers the nodes with a native engine.
 library;

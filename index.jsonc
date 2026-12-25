@@ -9,12 +9,13 @@
   "name": "aud_dsp_effects",
 
   // 1-2 sentence summary about this repo.
-  "summary": "Effect nodes of the Audanika Audio Engine on ABI 0.4: Freeverb, Dattorro plate, stereo and tempo delay (DunneAudioKit), look-ahead limiter, tremolo; plus a per-node render-time bench.",
+  "summary": "Effect nodes of the Audanika Audio Engine on ABI 0.4: Freeverb, Dattorro plate, stereo and tempo delay (DunneAudioKit), look-ahead limiter, tremolo, utility, eight-band equalizer, gate, compressor, saturation, each with a bypass; plus a per-node render-time bench.",
 
   // 1-3 bullet points: the problem space.
   "domain": [
-    "Effect nodes aud.effects.{freeverb,plate,stereo_delay,tempo_delay,limiter,tremolo}: in place, variable blocks, ramped params, mono/stereo in, allocation in prepare only",
+    "Effect nodes aud.effects.{freeverb,plate,stereo_delay,tempo_delay,limiter,tremolo,utility,eq,gate,compressor,saturation}: in place, variable blocks, ramped params, mono/stereo in, allocation in prepare only",
     "Vendored Freeverb (public domain) and DunneAudioKit StereoDelay (MIT, mix fixed); own plate (Dattorro 1997) and limiter (ceiling never exceeded, 1.5 ms latency); notices check",
+    "Param bypass on every node (5 ms fade, latency kept); AudEqualizerResponse: curve of the equalizer without a node; message /reduction of gate and compressor (AudGainReduction)",
     "AudEffectsBench (testing.dart): mean/p99/max render time per block of one node; goldens, native tests under ASan/UBSan, RTSan, TSan; link hook drops an unused library"
   ],
 
@@ -25,12 +26,12 @@
     "uses": {
       "aud_audio_core": "package dependency: C ABI 0.4 header, AudNodeBase, AudParamDescriptor",
       "aud_audio_graph": "dev dependency: engine of the native, golden and Dart tests",
-      "aud_audio": "example/ dependency: AudEngine plays the chord through delay -> plate -> limiter"
+      "aud_audio": "example/ dependency: AudEngine plays the chord through delay -> plate -> limiter and through a channel strip"
     },
 
     // "<repo-b>": "why / API"
     "usedBy": {
-      "apps": "master chain delay -> plate -> limiter via AudNativeNodePackage(AudDspEffects.name, AudDspEffects.register)"
+      "apps": "master chain delay -> plate -> limiter, channel strip utility -> eq -> gate -> compressor, via AudNativeNodePackage(AudDspEffects.name, AudDspEffects.register)"
     }
   }
 }
