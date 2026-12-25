@@ -5,9 +5,7 @@
 ### Changed
 
 - Keep what is no number out of the reverbs and delays
-
-Freeverb, plate, stereo delay and tempo delay take a sample that is not finite as silence
-Test over all node types that the output recovers after such a sample
+- Describe how reverbs and delays treat what is no number
 
 ## 1.1.0 - 2026-12-25
 

@@ -257,6 +257,9 @@ sperren nicht. Hall und Delays nehmen einen Mono- oder Stereo-Eingang -
 ein Mono-Eingang speist beide Seiten - und geben Stereo aus; `mix` blendet
 linear von trocken (0) nach nass (1). Rückkopplungen setzen Werte unter
 1e-15 auf null, damit lange Ausklänge nie an Denormals langsam werden.
+Hall, Delays und Chorus nehmen ein Eingangs-Sample, das nicht endlich ist -
+keine Zahl oder unendlich -, als Stille; so bleibt es nicht in ihrer
+Rückkopplung.
 
 | Node | Parameter (Bereich, Vorgabe) | Latenz, Ausklang | Quelle |
 | --- | --- | --- | --- |

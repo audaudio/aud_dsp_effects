@@ -253,6 +253,9 @@ and delays take a mono or a stereo input - a mono input feeds both sides -
 and render stereo; `mix` crossfades linearly from dry (0) to wet (1).
 Feedback paths flush values below 1e-15 to zero, so long tails never slow
 down on denormals.
+The reverbs, the delays and the chorus take an input sample that is not
+finite - no number or infinite - as silence, so it does not stay in their
+feedback.
 
 | Node | Parameters (range, default) | Latency, tail | Source |
 | --- | --- | --- | --- |
