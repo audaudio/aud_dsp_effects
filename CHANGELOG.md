@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Keep what is no number out of the reverbs and delays
+
+Freeverb, plate, stereo delay and tempo delay take a sample that is not finite as silence
+Test over all node types that the output recovers after such a sample
+
 ## 1.1.0 - 2026-12-25
 
 ### Added
@@ -50,6 +59,7 @@
 
 - Upgrade the git dependencies to their published versions
 
+
 ## 0.3.0 - 2026-10-28
 
 ### Changed
@@ -81,6 +91,7 @@
 - Drop the lock file of the example, the package lock covers it
 
 - Keep test within the test_api that flutter_test pins
+
 
 ## 0.2.4 - 2026-10-24
 
