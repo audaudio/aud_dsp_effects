@@ -77,6 +77,9 @@ extern "C" {
 // latency of 30 frames.
 #define AUD_DSP_EFFECTS_SATURATION_TYPE_ID "aud.effects.saturation"
 
+// A chorus: DunneAudioKit's modulated delay.
+#define AUD_DSP_EFFECTS_CHORUS_TYPE_ID "aud.effects.chorus"
+
 // ............................................................................
 // Parameters by index; their ids are stable
 
@@ -338,6 +341,22 @@ enum {
   // "bypass": 0 or 1, see above; default 0.
   AUD_SATURATION_PARAM_BYPASS = 3,
   AUD_SATURATION_NUM_PARAMS = 4,
+};
+
+// aud.effects.chorus
+enum {
+  // "rate": the frequency of the swing in Hz, 0.1 to 10; default 1.
+  AUD_CHORUS_PARAM_RATE = 0,
+  // "depth": the swing of the delay around 14 ms, 0 to 1 for up to 10 ms each
+  // way; default 0.25. A jump glides with a time constant of 50 ms.
+  AUD_CHORUS_PARAM_DEPTH = 1,
+  // "feedback": 0 to 0.95; default 0.
+  AUD_CHORUS_PARAM_FEEDBACK = 2,
+  // "mix": the input (0) to the delayed signal (1); default 0.25.
+  AUD_CHORUS_PARAM_MIX = 3,
+  // "bypass": 0 or 1, see above; default 0.
+  AUD_CHORUS_PARAM_BYPASS = 4,
+  AUD_CHORUS_NUM_PARAMS = 5,
 };
 
 // ............................................................................

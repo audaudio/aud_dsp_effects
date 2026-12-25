@@ -80,6 +80,7 @@ void main(List<String> args) async {
 const List<String> sources = [
   'src/aud_dsp_effects.cpp',
   'src/aud_effects_bench.cpp',
+  'src/aud_chorus_node.cpp',
   'src/aud_compressor_node.cpp',
   'src/aud_eq_node.cpp',
   'src/aud_freeverb_node.cpp',
@@ -92,6 +93,8 @@ const List<String> sources = [
   'src/aud_tremolo_node.cpp',
   'src/aud_utility_node.cpp',
   'src/third_party/dunne_audio_kit/AdjustableDelayLine.cpp',
+  'src/third_party/dunne_audio_kit/FunctionTable.cpp',
+  'src/third_party/dunne_audio_kit/ModulatedDelay.cpp',
   'src/third_party/dunne_audio_kit/StereoDelay.cpp',
   'src/third_party/freeverb/allpass.cpp',
   'src/third_party/freeverb/comb.cpp',

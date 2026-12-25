@@ -4,7 +4,8 @@
 copyright holder (decision license-002); see `LICENSE` in the root of the
 package. It vendors two third-party components, compiled by the package's
 build hook (decision build-001). Both were vendored on 2026-10-13 for ticket
-28 of aud_audio_pm (step S10a):
+28 of aud_audio_pm (step S10a), the files of the modulated delay on
+2026-12-25:
 
 - `freeverb` holds the `Components` folder of Freeverb by Jezar at
   Dreampoint from https://github.com/sinshu/freeverb, commit
@@ -18,7 +19,11 @@ build hook (decision build-001). Both were vendored on 2026-10-13 for ticket
   `be581d08158ea4556a54298f75814d23ff7db886` (2026-04-15). Its
   `Sources/CDunneAudioKit/StereoDelayDSP.mm` served as the reference for the
   parameters - the time in seconds up to 2 s, the feedback, the dry/wet mix,
-  the ping-pong mode - and is not vendored.
+  the ping-pong mode - and is not vendored. From the same commit it holds
+  `ModulatedDelay.h`, `ModulatedDelay.cpp` and `ModulatedDelay_Defines.h` of
+  that folder, `FunctionTable.h` and `FunctionTable.cpp` of
+  `Sources/CDunneAudioKit/DunneCore/Common` and `ModulatedDelay_Typedefs.h`
+  of `Sources/CDunneAudioKit/include`.
 
 Every vendored file keeps its original header; each changed file says what
 changed in a "Modified by Audanika for aud_dsp_effects" note below it.
@@ -26,7 +31,7 @@ changed in a "Modified by Audanika for aud_dsp_effects" note below it.
 | Component | Path | License |
 | --- | --- | --- |
 | Freeverb | `freeverb` | public domain, header of the file and `freeverb/readme.txt` |
-| DunneAudioKit StereoDelay | `dunne_audio_kit` | MIT, Copyright (c) 2021 AudioKit, `dunne_audio_kit/LICENSE` |
+| DunneAudioKit StereoDelay, ModulatedDelay, FunctionTable | `dunne_audio_kit` | MIT, Copyright (c) 2021 AudioKit, `dunne_audio_kit/LICENSE` |
 
 ## The license audit of the ported sources
 
@@ -55,6 +60,18 @@ license-003):
   the delay set in frames, the read position in double precision computed
   per frame instead of a float index, the delay clamped to the buffer, and
   a flush of values below 1e-15 against denormals.
+- `dunne_audio_kit/ModulatedDelay.h`, `ModulatedDelay.cpp`,
+  `ModulatedDelay_Defines.h`, `ModulatedDelay_Typedefs.h`,
+  `FunctionTable.h`, `FunctionTable.cpp`: AudioKit's own code with the same
+  header and license; not ported from Csound, Soundpipe or Faust. Changed: a
+  per-frame render; the phase of the oscillator and its step in double
+  precision (in single precision a rate of 0.1 Hz ran about 3 % off at
+  192 kHz); the frequency kept when it is set (the original stayed at 1 Hz
+  for `init`); delay lines longer than the longest delay (the original cut
+  it short by a frame); a `clear`; `<memory>` included instead of imported.
+  `ModulatedDelay_Defines.h` and `ModulatedDelay_Typedefs.h` are unchanged.
+  The chorus takes its ranges and defaults from the defines; the flanger of
+  the same class is not used.
 - `../aud_plate_node.hpp`, `../aud_plate_node.cpp`: Audanika's own code,
   written from J. Dattorro, "Effect Design, Part 1: Reverberator and Other
   Filters", J. Audio Eng. Soc. 45(9), 1997 (figure 1, tables 1 and 2); no

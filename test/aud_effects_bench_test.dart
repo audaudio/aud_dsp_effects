@@ -26,6 +26,7 @@ void main() {
         AudCompressor.typeId,
         AudGate.typeId,
         AudSaturation.typeId,
+        AudChorus.typeId,
       ]) {
         test('times $typeId block by block', () {
           final result = AudEffectsBench.measure(
@@ -67,6 +68,7 @@ void main() {
           (AudCompressor.typeId, <String, double>{}),
           (AudGate.typeId, {AudGate.threshold: -12.0, AudGate.hold: 0.0}),
           (AudSaturation.typeId, <String, double>{}),
+          (AudChorus.typeId, <String, double>{}),
         ]) {
           expect(
             fastest(typeId, {...params, 'bypass': 1}),

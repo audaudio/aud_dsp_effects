@@ -6,7 +6,7 @@ Use of this source code is governed by terms that can be
 found in the LICENSE file in the root of this package.
 -->
 
-# Equalizer, Dynamik, Sättigung und Bypass ergänzen
+# Equalizer, Dynamik, Sättigung, Chorus und Bypass ergänzen
 
 ## Motivation
 
@@ -21,8 +21,9 @@ found in the LICENSE file in the root of this package.
 
 - Den Bypass in die Klasse legen, auf der jeder Node aufbaut, damit alle
   denselben haben.
-- Die neuen Nodes nach veröffentlichten Arbeiten und Formeln schreiben, ohne
-  fremden Code, und sie in den Tests gegen diese Formeln prüfen.
+- Die Nodes eines Kanalzugs nach veröffentlichten Arbeiten und Formeln schreiben,
+  ohne fremden Code, und sie in den Tests gegen diese Formeln prüfen.
+- Den Chorus aus DunneAudioKit übernehmen, dessen Delay das Paket schon enthält.
 - Die Bibliothek selbst beantworten lassen, was eine App zeigen will: die Kurve
   und die Absenkung.
 
@@ -48,6 +49,16 @@ found in the LICENSE file in the root of this package.
 - `aud.effects.saturation`: der Tangens hyperbolicus bei vierfacher Abtastrate,
   mit einer Latenz von 30 Frames, die der Node meldet.
 
+## Der Chorus
+
+- `aud.effects.chorus`: eine Verzögerung je Seite, die um 14 ms schwingt, die
+  Seiten eine Viertelperiode versetzt; ein Mono-Eingang wird dadurch breit.
+- Es ist das modulierte Delay von DunneAudioKit unter der MIT-Lizenz, mit seinen
+  Bereichen und Vorgaben.
+- Drei Fehler des Originals sind behoben: Langsame Raten liefen bei hohen
+  Abtastraten ungenau, die längste Verzögerung war um einen Frame gekürzt, und
+  eine vor dem Start gesetzte Rate ging verloren.
+
 ## Was eine App zeigen kann
 
 - `AudEqualizerResponse.decibels` rechnet die Kurve einer Einstellung ohne
@@ -63,6 +74,8 @@ found in the LICENSE file in the root of this package.
 - Die statische Kurve des Kompressors stimmt auf 0,01 dB, seine Zeiten auf 5 %.
 - Bei einem Sinus mit 5 kHz und höchstem Drive bleiben die Falschtöne der
   Sättigung mehr als 60 dB darunter.
+- Impulse finden beide Enden der Schwingung des Chorus, 4 und 24 ms, auf einen
+  halben Frame genau.
 - Die vorhandenen Goldens haben sich nicht geändert.
 - Ein Kanalzug aus Utility, Equalizer, Gate und Kompressor braucht auf einem
   Apple M5 etwa 0,5 % eines Blocks von 256 Frames.

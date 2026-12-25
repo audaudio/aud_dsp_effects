@@ -9,14 +9,17 @@
 - Add the node aud.effects.compressor
 - Add the node aud.effects.gate
 - Add the node aud.effects.saturation
+- Add the node aud.effects.chorus
+
+The modulated delay of DunneAudioKit, MIT, with exact slow rates and its full longest delay
+The sides swing a quarter of a period apart, so a mono input becomes wide
+Add AudChorus; the example's strip ends with it
 
 ### Changed
 
 - Give every effect a bypass
 - Describe the strip effects and show them in the example
 - Drop a sample that is no number in the filters
-
-It stayed in the state of the equalizer and the utility, which were broken from then on
 
 ## 1.0.1 - 2026-12-25
 

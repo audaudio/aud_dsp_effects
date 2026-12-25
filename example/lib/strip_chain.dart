@@ -20,8 +20,8 @@ typedef StripNode = ({
 
 // #############################################################################
 /// The chord of the example through the effects of a channel strip on a
-/// graph: utility, equalizer, gate, compressor and saturation, then the
-/// limiter before the output.
+/// graph: utility, equalizer, gate, compressor, saturation and chorus,
+/// then the limiter before the output.
 class StripChain {
   /// Creates the chord and the strip on [graph], whose packages have to be
   /// registered.
@@ -90,6 +90,11 @@ class StripChain {
       typeId: AudSaturation.typeId,
       title: 'Saturation',
       params: AudSaturation.paramDescriptors,
+    ),
+    (
+      typeId: AudChorus.typeId,
+      title: 'Chorus',
+      params: AudChorus.paramDescriptors,
     ),
   ];
 

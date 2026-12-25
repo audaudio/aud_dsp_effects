@@ -73,6 +73,7 @@ final Map<String, Map<String, double>> _nodes = {
   AudLimiter.typeId: const {},
   AudTremolo.typeId: const {},
   AudSaturation.typeId: const {},
+  AudChorus.typeId: const {},
   ..._strip,
 };
 

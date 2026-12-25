@@ -12,7 +12,7 @@ engine of `aud_audio`, on iOS and Android:
   latency of the limiter, with a report to copy
 
 The second page, Strip, plays the chord through utility, equalizer, gate,
-compressor and saturation: the curve of the equalizer as you move a band,
+compressor, saturation and chorus: the curve of the equalizer as you move a band,
 the reductions the gate and the compressor report, and a control for every
 parameter, each node's bypass included.
 

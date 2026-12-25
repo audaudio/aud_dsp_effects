@@ -90,6 +90,12 @@ void main() {
       params: AudSaturation.params,
       descriptors: AudSaturation.paramDescriptors,
     ),
+    (
+      typeId: AudChorus.typeId,
+      version: AudChorus.version,
+      params: AudChorus.params,
+      descriptors: AudChorus.paramDescriptors,
+    ),
   ];
 
   group('AudDspEffects', () {

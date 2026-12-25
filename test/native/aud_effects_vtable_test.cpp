@@ -63,7 +63,7 @@ float loudestOf(const std::string& id) {
 
 AUD_TEST(declares_its_node_types_on_abi_0_4) {
   const Registry& registry = Registry::get();
-  AUD_CHECK(registry.count == 11);
+  AUD_CHECK(registry.count == 12);
   for (const std::string& id : typeIds()) {
     const AudNodeDescriptor* d = typeOf(id);
     AUD_CHECK(d != nullptr);

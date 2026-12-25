@@ -182,6 +182,15 @@ void main() {
           AudSaturation.mix: 0.8,
         },
       ),
+      'chorus': (
+        AudChorus.typeId,
+        {
+          AudChorus.rate: 2,
+          AudChorus.depth: 0.6,
+          AudChorus.feedback: 0.3,
+          AudChorus.mix: 0.5,
+        },
+      ),
     };
     for (final MapEntry(key: name, value: (typeId, params)) in cases.entries) {
       test(name, () {

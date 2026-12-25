@@ -9,9 +9,9 @@ filters, dynamics, modulation, distortion. Today the package ships
 Freeverb, a plate reverb, a stereo and a tempo-synced delay, a look-ahead
 limiter for the sum of a graph, a tremolo and the effects of a channel
 strip: a utility with gain, polarity, width and cuts, an equalizer with
-eight bands, a gate, a compressor and a saturation. The nodes run on the
-engine of `aud_audio` on iOS and Android, ramp their parameters, switch
-off without a click and allocate nothing on the audio thread.
+eight bands, a gate, a compressor, a saturation and a chorus. The nodes run
+on the engine of `aud_audio` on iOS and Android, ramp their parameters,
+switch off without a click and allocate nothing on the audio thread.
 
 Part of the Audanika Audio Engine; planned in [aud_audio_pm](https://github.com/audaudio/aud_audio_pm).
 
@@ -267,6 +267,7 @@ down on denormals.
 | `aud.effects.gate` | `threshold` (dBFS, -80..0, -40), `range` (dB, 0..80, 80), `attack` (s, 0.0001..0.1, 0.001), `hold` (s, 0..2, 0.05), `release` (s, 0.005..2, 0.1), `interval` (s, 0..1, 0) | 0; 0 | Own code |
 | `aud.effects.compressor` | `threshold` (dBFS, -60..0, -18), `ratio` (1..20, 4), `attack` (s, 0.0001..0.2, 0.01), `release` (s, 0.005..2, 0.1), `knee` (dB, 0..24, 6), `makeup` (dB, 0..24, 0), `mix` (0..1, 1), `interval` (s, 0..1, 0) | 0; 0 | Own code after Giannoulis, Massberg, Reiss, JAES 60(6), 2012 |
 | `aud.effects.saturation` | `drive` (dB, 0..24, 6), `output` (dB, -24..24, 0), `mix` (0..1, 1) | 30 frames; 60 frames | Own code |
+| `aud.effects.chorus` | `rate` (Hz, 0.1..10, 1), `depth` (0..1, 0.25), `feedback` (0..0.95, 0), `mix` (0..1, 0.25) | 0; until the echoes decay by 60 dB | DunneAudioKit's ModulatedDelay, MIT, Copyright (c) 2021 AudioKit; slow rates run exactly |
 
 Every node has the parameter `bypass` (0/1, 0) as its last one. It hands
 the input through, later by the latency of the node, so the output does not
@@ -290,6 +291,11 @@ The saturation is the hyperbolic tangent at four times the sample rate. At
 48 kHz, what folds back below 20 kHz from a sine of 5 kHz at -6 dBFS stays
 more than 60 dB below it, also at the highest drive.
 
+The chorus delays each side by 14 ms and swings that delay along a sine by up
+to 10 ms each way, the right side a quarter of a period ahead of the left. So
+a mono input becomes wide. A jump of the depth glides with a time constant of
+50 ms, and a new rate changes the speed of the swing, not its place.
+
 The delays glide to a new time with a time constant of 50 ms, like a tape,
 instead of clicking. The tempo delay reads the tempo of the segment at the
 start of every block; its divisions are sorted by length: 1/32, 1/16T,
@@ -311,17 +317,17 @@ at 48 kHz, 256 frames per block, the mean per block is about 4 µs for
 Freeverb, 3.5 µs for the plate, 2 µs for each delay, 1 µs for the limiter
 and 0.6 µs for the tremolo - well below 0.1 % of the block. A channel
 strip - utility with both cuts, equalizer with all eight bands, gate and
-compressor - takes about 25 µs, 0.5 % of the block, the saturation 11 µs.
+compressor - takes about 25 µs, 0.5 % of the block, the saturation 11 µs,
+the chorus 3 µs.
 
 ### The Dart API
 
 - `aud_dsp_effects.dart` is platform-neutral and compiles for the web: one
   class per node - `AudFreeverb`, `AudPlateReverb`, `AudStereoDelay`,
   `AudTempoDelay`, `AudLimiter`, `AudTremolo`, `AudUtility`,
-  `AudEqualizer`, `AudGate`, `AudCompressor`, `AudSaturation` - holds its
-  `typeId`, its
-  `version`, the parameter ids, `params` in the order of their indices and
-  `paramDescriptors` with ranges and defaults. `AudTempoDelay` adds
+  `AudEqualizer`, `AudGate`, `AudCompressor`, `AudSaturation`,
+  `AudChorus` - holds its `typeId`, its `version`, the parameter ids,
+  `params` in the order of their indices and `paramDescriptors` with ranges and defaults. `AudTempoDelay` adds
   `divisions`, `divisionBeats` and `maxSeconds`, `AudLimiter` adds
   `lookaheadSeconds` and `lookaheadFrames(sampleRate)`.
   `AudEqualizer.paramsOf` turns a list of `AudEqBand` into parameter

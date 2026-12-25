@@ -16,7 +16,7 @@ import 'strip_chain.dart';
 
 // #############################################################################
 /// The strip of the example: the chord through utility, equalizer, gate,
-/// compressor and saturation on [engine], with the curve of the equalizer,
+/// compressor, saturation and chorus on [engine], with the curve of the equalizer,
 /// the reductions the gate and the compressor report and a control for every
 /// parameter.
 class StripPage extends StatefulWidget {

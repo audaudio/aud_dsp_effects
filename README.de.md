@@ -9,8 +9,8 @@ Dynamik, Modulation, Verzerrung. Heute liefert das Paket Freeverb, einen
 Plattenhall, ein Stereo- und ein tempo-synchrones Delay, einen Limiter mit
 Look-ahead für die Summe eines Graphen, ein Tremolo und die Effekte eines
 Kanalzugs: ein Utility mit Pegel, Polarität, Breite und Filtern, einen
-Equalizer mit acht Bändern, ein Gate, einen Kompressor und eine Sättigung.
-Die Nodes laufen auf der Engine von `aud_audio` unter iOS und Android,
+Equalizer mit acht Bändern, ein Gate, einen Kompressor, eine Sättigung und
+einen Chorus. Die Nodes laufen auf der Engine von `aud_audio` unter iOS und Android,
 rampen ihre Parameter, schalten ohne Knacken ab und allokieren nichts auf
 dem Audio-Thread.
 
@@ -271,6 +271,7 @@ linear von trocken (0) nach nass (1). Rückkopplungen setzen Werte unter
 | `aud.effects.gate` | `threshold` (dBFS, -80..0, -40), `range` (dB, 0..80, 80), `attack` (s, 0.0001..0.1, 0.001), `hold` (s, 0..2, 0.05), `release` (s, 0.005..2, 0.1), `interval` (s, 0..1, 0) | 0; 0 | Eigener Code |
 | `aud.effects.compressor` | `threshold` (dBFS, -60..0, -18), `ratio` (1..20, 4), `attack` (s, 0.0001..0.2, 0.01), `release` (s, 0.005..2, 0.1), `knee` (dB, 0..24, 6), `makeup` (dB, 0..24, 0), `mix` (0..1, 1), `interval` (s, 0..1, 0) | 0; 0 | Eigener Code nach Giannoulis, Massberg, Reiss, JAES 60(6), 2012 |
 | `aud.effects.saturation` | `drive` (dB, 0..24, 6), `output` (dB, -24..24, 0), `mix` (0..1, 1) | 30 Frames; 60 Frames | Eigener Code |
+| `aud.effects.chorus` | `rate` (Hz, 0.1..10, 1), `depth` (0..1, 0.25), `feedback` (0..0.95, 0), `mix` (0..1, 0.25) | 0; bis die Echos um 60 dB abgeklungen sind | ModulatedDelay von DunneAudioKit, MIT, Copyright (c) 2021 AudioKit; langsame Raten laufen genau |
 
 Jeder Node hat als letzten Parameter `bypass` (0/1, 0). Er reicht den
 Eingang durch, um die Latenz des Nodes verzögert, damit sich der Ausgang
@@ -294,6 +295,12 @@ in dB seit der letzten Nachricht, höchstens 60-mal je Sekunde.
 Die Sättigung ist der Tangens hyperbolicus bei vierfacher Abtastrate. Was
 bei 48 kHz von einem Sinus mit 5 kHz und -6 dBFS unter 20 kHz zurückfaltet,
 bleibt auch beim höchsten Drive mehr als 60 dB darunter.
+
+Der Chorus verzögert jede Seite um 14 ms und schwingt diese Verzögerung
+entlang eines Sinus um bis zu 10 ms in jede Richtung, die rechte Seite eine
+Viertelperiode vor der linken. So wird ein Mono-Eingang breit. Ein Sprung der
+Tiefe gleitet mit einer Zeitkonstante von 50 ms, und eine neue Rate ändert die
+Geschwindigkeit der Schwingung, nicht ihre Stelle.
 
 Die Delays gleiten mit einer Zeitkonstante von 50 ms zu einer neuen Zeit,
 wie ein Band, statt zu knacken. Das Tempo-Delay liest das Tempo des
@@ -319,16 +326,15 @@ Block bei etwa 4 µs für Freeverb, 3,5 µs für die Platte, 2 µs je Delay,
 1 µs für den Limiter und 0,6 µs für das Tremolo - weit unter 0,1 % des
 Blocks. Ein Kanalzug - Utility mit beiden Filtern, Equalizer mit allen acht
 Bändern, Gate und Kompressor - braucht etwa 25 µs, 0,5 % des Blocks, die
-Sättigung 11 µs.
+Sättigung 11 µs, der Chorus 3 µs.
 
 ### Die Dart-API
 
 - `aud_dsp_effects.dart` ist plattformneutral und übersetzt fürs Web: je
   Node eine Klasse - `AudFreeverb`, `AudPlateReverb`, `AudStereoDelay`,
   `AudTempoDelay`, `AudLimiter`, `AudTremolo`, `AudUtility`,
-  `AudEqualizer`, `AudGate`, `AudCompressor`, `AudSaturation` - mit ihrer
-  `typeId`, ihrer
-  `version`, den Parameter-IDs, `params` in der Reihenfolge ihrer Indizes
+  `AudEqualizer`, `AudGate`, `AudCompressor`, `AudSaturation`,
+  `AudChorus` - mit ihrer `typeId`, ihrer `version`, den Parameter-IDs, `params` in der Reihenfolge ihrer Indizes
   und `paramDescriptors` mit Bereichen und Vorgaben. `AudTempoDelay`
   ergänzt `divisions`, `divisionBeats` und `maxSeconds`, `AudLimiter`
   ergänzt `lookaheadSeconds` und `lookaheadFrames(sampleRate)`.

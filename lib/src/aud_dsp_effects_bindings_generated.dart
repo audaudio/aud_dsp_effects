@@ -67,6 +67,18 @@ external int aud_dsp_effects_eq_response(
 @ffi.Native<ffi.Int32 Function(ffi.Pointer<core.AudHostApi>)>()
 external int aud_dsp_effects_register(ffi.Pointer<core.AudHostApi> host);
 
+const int AUD_CHORUS_NUM_PARAMS = 5;
+
+const int AUD_CHORUS_PARAM_BYPASS = 4;
+
+const int AUD_CHORUS_PARAM_DEPTH = 1;
+
+const int AUD_CHORUS_PARAM_FEEDBACK = 2;
+
+const int AUD_CHORUS_PARAM_MIX = 3;
+
+const int AUD_CHORUS_PARAM_RATE = 0;
+
 const int AUD_COMPRESSOR_NUM_PARAMS = 9;
 
 const int AUD_COMPRESSOR_PARAM_ATTACK = 2;
@@ -90,6 +102,8 @@ const int AUD_COMPRESSOR_PARAM_THRESHOLD = 0;
 const int AUD_CUT_SLOPE_12 = 0;
 
 const int AUD_CUT_SLOPE_24 = 1;
+
+const String AUD_DSP_EFFECTS_CHORUS_TYPE_ID = 'aud.effects.chorus';
 
 const String AUD_DSP_EFFECTS_COMPRESSOR_TYPE_ID = 'aud.effects.compressor';
 
