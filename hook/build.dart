@@ -80,6 +80,7 @@ void main(List<String> args) async {
 const List<String> sources = [
   'src/aud_dsp_effects.cpp',
   'src/aud_effects_bench.cpp',
+  'src/aud_compressor_node.cpp',
   'src/aud_eq_node.cpp',
   'src/aud_freeverb_node.cpp',
   'src/aud_limiter_node.cpp',

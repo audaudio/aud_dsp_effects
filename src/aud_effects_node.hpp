@@ -308,6 +308,10 @@ class AudEffectNode : public AudNodeBase {
                             const AudAudioBus& in, const AudAudioBus& out,
                             uint32_t offset, uint32_t frames) = 0;
 
+  // [realtime] Follows the last frame of a block of `frames` frames, bypassed
+  // or not.
+  virtual void endBlock(uint32_t frames) { (void)frames; }
+
   // The tail in frames for the targets of the parameters at the prepared
   // sample rate; 0 by default. Runs at the end of every block and when a
   // parameter is set, so it neither allocates nor blocks.
@@ -389,7 +393,10 @@ class AudEffectNode : public AudNodeBase {
       if (latency_ > 0) handDry(in, offset, frames, nullptr);
       renderFrames(context, in, out, offset, frames);
     }
-    if (offset + frames >= context.frames) refreshTail();
+    if (offset + frames >= context.frames) {
+      refreshTail();
+      endBlock(context.frames);
+    }
   }
 
  private:
@@ -624,6 +631,7 @@ const AudNodeDescriptor& limiterDescriptor();
 const AudNodeDescriptor& tremoloDescriptor();
 const AudNodeDescriptor& utilityDescriptor();
 const AudNodeDescriptor& eqDescriptor();
+const AudNodeDescriptor& compressorDescriptor();
 
 }  // namespace aud_effects
 

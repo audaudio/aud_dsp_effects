@@ -66,6 +66,10 @@ extern "C" {
 // switch of its own; with its defaults it changes nothing.
 #define AUD_DSP_EFFECTS_EQ_TYPE_ID "aud.effects.eq"
 
+// A compressor without look-ahead, both sides linked, that reports how far
+// it lowers the gain.
+#define AUD_DSP_EFFECTS_COMPRESSOR_TYPE_ID "aud.effects.compressor"
+
 // ............................................................................
 // Parameters by index; their ids are stable
 
@@ -260,6 +264,35 @@ enum {
 AUD_EXPORT int32_t aud_dsp_effects_eq_response(
     const float* values, uint32_t num_values, double sample_rate,
     const float* frequencies, uint32_t count, float* decibels);
+
+// aud.effects.compressor
+enum {
+  // "threshold": where it starts to reduce in dBFS, -60 to 0; default -18.
+  AUD_COMPRESSOR_PARAM_THRESHOLD = 0,
+  // "ratio": the dB of input per dB of output above it, 1 to 20; default 4.
+  AUD_COMPRESSOR_PARAM_RATIO = 1,
+  // "attack": the time for 63 % of a reduction in seconds, 0.0001 to 0.2;
+  // default 0.01.
+  AUD_COMPRESSOR_PARAM_ATTACK = 2,
+  // "release": the time for 63 % of the way back in seconds, 0.005 to 2;
+  // default 0.1. The attack smooths the way back too.
+  AUD_COMPRESSOR_PARAM_RELEASE = 3,
+  // "knee": the width of the bend around the threshold in dB, 0 to 24;
+  // default 6.
+  AUD_COMPRESSOR_PARAM_KNEE = 4,
+  // "makeup": the gain behind the reduction in dB, 0 to 24; default 0.
+  AUD_COMPRESSOR_PARAM_MAKEUP = 5,
+  // "mix": the input (0) to the compressed signal (1); default 1.
+  AUD_COMPRESSOR_PARAM_MIX = 6,
+  // "interval": the time between two messages in seconds, 0 to 1; 0, the
+  // default, sends none, a value below 1/60 counts as 1/60. The message
+  // "/reduction" (f) holds the largest reduction in dB, from 0 up, since the
+  // last one, before the mix.
+  AUD_COMPRESSOR_PARAM_INTERVAL = 7,
+  // "bypass": 0 or 1, see above; default 0.
+  AUD_COMPRESSOR_PARAM_BYPASS = 8,
+  AUD_COMPRESSOR_NUM_PARAMS = 9,
+};
 
 // ............................................................................
 // Registration

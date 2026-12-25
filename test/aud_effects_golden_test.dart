@@ -153,6 +153,17 @@ void main() {
           AudEqBand(type: AudEqBandType.highCut, frequency: 12000),
         ]),
       ),
+      'compressor': (
+        AudCompressor.typeId,
+        {
+          AudCompressor.threshold: -30,
+          AudCompressor.ratio: 8,
+          AudCompressor.attack: 0.002,
+          AudCompressor.release: 0.05,
+          AudCompressor.makeup: 6,
+          AudCompressor.mix: 0.9,
+        },
+      ),
     };
     for (final MapEntry(key: name, value: (typeId, params)) in cases.entries) {
       test(name, () {

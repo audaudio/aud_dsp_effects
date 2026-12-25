@@ -6,10 +6,11 @@
 
 - Add the node aud.effects.utility
 - Add the node aud.effects.eq and its curve
+- Add the node aud.effects.compressor
 
-Eight bands, each a low cut, low shelf, peak, notch, high shelf or high cut
-aud_dsp_effects_eq_response and AudEqualizerResponse calculate the curve of a setting without a node
-Add AudEqualizer, AudEqBand and AudEqBandType
+A soft knee and a smooth decoupled peak detector in dB, both sides linked, without look-ahead
+It reports its largest reduction as the message /reduction, which AudGainReduction reads
+Add AudCompressor
 
 ### Changed
 

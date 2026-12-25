@@ -72,6 +72,12 @@ void main() {
       params: AudEqualizer.params,
       descriptors: AudEqualizer.paramDescriptors,
     ),
+    (
+      typeId: AudCompressor.typeId,
+      version: AudCompressor.version,
+      params: AudCompressor.params,
+      descriptors: AudCompressor.paramDescriptors,
+    ),
   ];
 
   group('AudDspEffects', () {

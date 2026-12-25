@@ -45,7 +45,10 @@ void wet(Instance& node) {
 // range.
 float loudestOf(const std::string& id) {
   // 24 dB of gain.
-  if (id == AUD_DSP_EFFECTS_UTILITY_TYPE_ID) return 16.0f;
+  if (id == AUD_DSP_EFFECTS_UTILITY_TYPE_ID ||
+      id == AUD_DSP_EFFECTS_COMPRESSOR_TYPE_ID) {
+    return 16.0f;
+  }
   // Eight resonances of 20 dB at one frequency.
   if (id == AUD_DSP_EFFECTS_EQ_TYPE_ID) return 5e7f;
   return 4.0f;
@@ -58,7 +61,7 @@ float loudestOf(const std::string& id) {
 
 AUD_TEST(declares_its_node_types_on_abi_0_4) {
   const Registry& registry = Registry::get();
-  AUD_CHECK(registry.count == 8);
+  AUD_CHECK(registry.count == 9);
   for (const std::string& id : typeIds()) {
     const AudNodeDescriptor* d = typeOf(id);
     AUD_CHECK(d != nullptr);

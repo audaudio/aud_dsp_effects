@@ -67,9 +67,31 @@ external int aud_dsp_effects_eq_response(
 @ffi.Native<ffi.Int32 Function(ffi.Pointer<core.AudHostApi>)>()
 external int aud_dsp_effects_register(ffi.Pointer<core.AudHostApi> host);
 
+const int AUD_COMPRESSOR_NUM_PARAMS = 9;
+
+const int AUD_COMPRESSOR_PARAM_ATTACK = 2;
+
+const int AUD_COMPRESSOR_PARAM_BYPASS = 8;
+
+const int AUD_COMPRESSOR_PARAM_INTERVAL = 7;
+
+const int AUD_COMPRESSOR_PARAM_KNEE = 4;
+
+const int AUD_COMPRESSOR_PARAM_MAKEUP = 5;
+
+const int AUD_COMPRESSOR_PARAM_MIX = 6;
+
+const int AUD_COMPRESSOR_PARAM_RATIO = 1;
+
+const int AUD_COMPRESSOR_PARAM_RELEASE = 3;
+
+const int AUD_COMPRESSOR_PARAM_THRESHOLD = 0;
+
 const int AUD_CUT_SLOPE_12 = 0;
 
 const int AUD_CUT_SLOPE_24 = 1;
+
+const String AUD_DSP_EFFECTS_COMPRESSOR_TYPE_ID = 'aud.effects.compressor';
 
 const String AUD_DSP_EFFECTS_EQ_TYPE_ID = 'aud.effects.eq';
 

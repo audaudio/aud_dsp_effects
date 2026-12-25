@@ -11,9 +11,11 @@
 /// `aud_dsp_effects_ffi.dart` registers the nodes with a native engine.
 library;
 
+export 'src/aud_compressor.dart';
 export 'src/aud_dsp_effects_version.dart';
 export 'src/aud_equalizer.dart';
 export 'src/aud_freeverb.dart';
+export 'src/aud_gain_reduction.dart';
 export 'src/aud_limiter.dart';
 export 'src/aud_plate_reverb.dart';
 export 'src/aud_stereo_delay.dart';

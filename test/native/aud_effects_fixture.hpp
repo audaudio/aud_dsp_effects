@@ -52,6 +52,7 @@ inline const std::vector<std::string>& typeIds() {
       AUD_DSP_EFFECTS_LIMITER_TYPE_ID,      AUD_DSP_EFFECTS_TREMOLO_TYPE_ID,
       AUD_DSP_EFFECTS_UTILITY_TYPE_ID,
       AUD_DSP_EFFECTS_EQ_TYPE_ID,
+      AUD_DSP_EFFECTS_COMPRESSOR_TYPE_ID,
   };
   return ids;
 }
@@ -260,10 +261,12 @@ struct Instance {
   int64_t position = 0;
 
   // Creates and prepares a node of `typeId`; `outputs` 0 takes the
-  // descriptor's default, or the inputs for the limiter.
+  // descriptor's default, or the inputs for the limiter; `host` takes its
+  // messages.
   explicit Instance(const std::string& typeId, double sampleRate = kRate,
                     uint32_t largest = 256, uint32_t inputChannels = 2,
-                    uint32_t outputChannels = 0)
+                    uint32_t outputChannels = 0,
+                    const AudHostApi* host = nullptr)
       : rate(sampleRate), maxFrames(largest), inputs(inputChannels) {
     type = typeOf(typeId);
     AUD_CHECK(type != nullptr);
@@ -273,7 +276,7 @@ struct Instance {
       outputs = std::min(std::max(inputs, type->output_buses[0].min_channels),
                          type->output_buses[0].max_channels);
     }
-    node = type->vtable->create(type, nullptr);
+    node = type->vtable->create(type, host);
     AUD_CHECK(node != nullptr);
     prepared = prepare(sampleRate, largest);
     AUD_CHECK(prepared == AUD_OK);
