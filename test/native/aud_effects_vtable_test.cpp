@@ -49,6 +49,8 @@ float loudestOf(const std::string& id) {
       id == AUD_DSP_EFFECTS_COMPRESSOR_TYPE_ID) {
     return 16.0f;
   }
+  // The curve ends at 1; 24 dB of gain and the overshoot of the filter.
+  if (id == AUD_DSP_EFFECTS_SATURATION_TYPE_ID) return 20.0f;
   // Eight resonances of 20 dB at one frequency.
   if (id == AUD_DSP_EFFECTS_EQ_TYPE_ID) return 5e7f;
   return 4.0f;
@@ -61,7 +63,7 @@ float loudestOf(const std::string& id) {
 
 AUD_TEST(declares_its_node_types_on_abi_0_4) {
   const Registry& registry = Registry::get();
-  AUD_CHECK(registry.count == 10);
+  AUD_CHECK(registry.count == 11);
   for (const std::string& id : typeIds()) {
     const AudNodeDescriptor* d = typeOf(id);
     AUD_CHECK(d != nullptr);
@@ -74,8 +76,9 @@ AUD_TEST(declares_its_node_types_on_abi_0_4) {
                           AUD_NODE_CAP_EVENTS | AUD_NODE_CAP_TAIL;
     AUD_CHECK((d->capabilities & caps) == caps);
     const bool limiter = id == AUD_DSP_EFFECTS_LIMITER_TYPE_ID;
+    const bool late = limiter || id == AUD_DSP_EFFECTS_SATURATION_TYPE_ID;
     const bool tempo = id == AUD_DSP_EFFECTS_TEMPO_DELAY_TYPE_ID;
-    AUD_CHECK(((d->capabilities & AUD_NODE_CAP_LATENCY) != 0) == limiter);
+    AUD_CHECK(((d->capabilities & AUD_NODE_CAP_LATENCY) != 0) == late);
     AUD_CHECK(((d->capabilities & AUD_NODE_CAP_TRANSPORT) != 0) == tempo);
     AUD_CHECK((d->capabilities & (AUD_NODE_CAP_STRINGS | AUD_NODE_CAP_STATE)) == 0);
     AUD_CHECK(d->num_input_buses == 1 && d->num_output_buses == 1);

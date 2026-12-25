@@ -84,6 +84,12 @@ void main() {
       params: AudGate.params,
       descriptors: AudGate.paramDescriptors,
     ),
+    (
+      typeId: AudSaturation.typeId,
+      version: AudSaturation.version,
+      params: AudSaturation.params,
+      descriptors: AudSaturation.paramDescriptors,
+    ),
   ];
 
   group('AudDspEffects', () {
@@ -151,7 +157,7 @@ void main() {
           expect(capabilities.state, isFalse, reason: reason);
           expect(
             capabilities.latency,
-            node.typeId == AudLimiter.typeId,
+            [AudLimiter.typeId, AudSaturation.typeId].contains(node.typeId),
             reason: reason,
           );
           expect(

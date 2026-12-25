@@ -60,7 +60,9 @@ AUD_TEST(renders_every_node_on_the_engine) {
     AUD_CHECK(allFinite(live) && allFinite(offline));
     AUD_CHECK(peak(live[0]) > 0.01f && peak(offline[1]) > 0.01f);
     AUD_CHECK(aud_graph_node_latency(g.graph, node) ==
-              (id == AUD_DSP_EFFECTS_LIMITER_TYPE_ID ? 72 : 0));
+              (id == AUD_DSP_EFFECTS_LIMITER_TYPE_ID      ? 72
+               : id == AUD_DSP_EFFECTS_SATURATION_TYPE_ID ? 30
+                                                          : 0));
   }
 }
 

@@ -103,6 +103,8 @@ const String AUD_DSP_EFFECTS_LIMITER_TYPE_ID = 'aud.effects.limiter';
 
 const String AUD_DSP_EFFECTS_PLATE_TYPE_ID = 'aud.effects.plate';
 
+const String AUD_DSP_EFFECTS_SATURATION_TYPE_ID = 'aud.effects.saturation';
+
 const String AUD_DSP_EFFECTS_STEREO_DELAY_TYPE_ID = 'aud.effects.stereo_delay';
 
 const String AUD_DSP_EFFECTS_TEMPO_DELAY_TYPE_ID = 'aud.effects.tempo_delay';
@@ -194,6 +196,16 @@ const int AUD_PLATE_PARAM_DECAY = 2;
 const int AUD_PLATE_PARAM_MIX = 4;
 
 const int AUD_PLATE_PARAM_PRE_DELAY = 0;
+
+const int AUD_SATURATION_NUM_PARAMS = 4;
+
+const int AUD_SATURATION_PARAM_BYPASS = 3;
+
+const int AUD_SATURATION_PARAM_DRIVE = 0;
+
+const int AUD_SATURATION_PARAM_MIX = 2;
+
+const int AUD_SATURATION_PARAM_OUTPUT = 1;
 
 const int AUD_STEREO_DELAY_NUM_PARAMS = 5;
 

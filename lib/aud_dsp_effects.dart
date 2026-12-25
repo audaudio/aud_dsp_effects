@@ -19,6 +19,7 @@ export 'src/aud_gain_reduction.dart';
 export 'src/aud_gate.dart';
 export 'src/aud_limiter.dart';
 export 'src/aud_plate_reverb.dart';
+export 'src/aud_saturation.dart';
 export 'src/aud_stereo_delay.dart';
 export 'src/aud_tempo_delay.dart';
 export 'src/aud_tremolo.dart';

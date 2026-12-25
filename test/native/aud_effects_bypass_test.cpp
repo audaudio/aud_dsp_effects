@@ -39,17 +39,6 @@ Channels input(size_t frames) {
   return {chord(frames, 0.5f), chord(frames, 0.5f, kRate, 0.9)};
 }
 
-// `in` later by `frames`.
-Channels delayed(const Channels& in, uint32_t frames) {
-  Channels out = in;
-  for (size_t c = 0; c < in.size(); ++c) {
-    for (size_t i = 0; i < in[c].size(); ++i) {
-      out[c][i] = i < frames ? 0.0f : in[c][i - frames];
-    }
-  }
-  return out;
-}
-
 // The frames of `in` from `from` on.
 Channels from(const Channels& in, size_t from) {
   Channels out;
@@ -209,7 +198,10 @@ AUD_TEST(bypass_keeps_the_latency) {
       node.set("bypass", bypass);
       const Channels out = node.renderSignal(impulse(4800, 100, 0.25f));
       AUD_CHECK(node.latency() == latency);
-      AUD_CHECK(firstAbove(out[0], 1e-6f) == 100 + latency);
+      // The filters of the saturation ring before their peak too.
+      const bool rings =
+          id == AUD_DSP_EFFECTS_SATURATION_TYPE_ID && bypass == 0.0f;
+      AUD_CHECK(firstAbove(out[0], rings ? 0.2f : 1e-6f) == 100 + latency);
     }
   }
 }

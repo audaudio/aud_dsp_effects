@@ -174,6 +174,14 @@ void main() {
           AudGate.release: 0.05,
         },
       ),
+      'saturation': (
+        AudSaturation.typeId,
+        {
+          AudSaturation.drive: 18,
+          AudSaturation.output: -6,
+          AudSaturation.mix: 0.8,
+        },
+      ),
     };
     for (final MapEntry(key: name, value: (typeId, params)) in cases.entries) {
       test(name, () {

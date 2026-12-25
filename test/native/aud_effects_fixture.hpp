@@ -54,6 +54,7 @@ inline const std::vector<std::string>& typeIds() {
       AUD_DSP_EFFECTS_EQ_TYPE_ID,
       AUD_DSP_EFFECTS_COMPRESSOR_TYPE_ID,
       AUD_DSP_EFFECTS_GATE_TYPE_ID,
+      AUD_DSP_EFFECTS_SATURATION_TYPE_ID,
   };
   return ids;
 }
@@ -574,6 +575,17 @@ struct Graph {
     return out;
   }
 };
+
+// `in` later by `frames`.
+inline Channels delayed(const Channels& in, uint32_t frames) {
+  Channels out = in;
+  for (size_t c = 0; c < in.size(); ++c) {
+    for (size_t i = 0; i < in[c].size(); ++i) {
+      out[c][i] = i < frames ? 0.0f : in[c][i - frames];
+    }
+  }
+  return out;
+}
 
 }  // namespace aud_effects_test
 

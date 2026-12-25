@@ -86,6 +86,7 @@ const List<String> sources = [
   'src/aud_gate_node.cpp',
   'src/aud_limiter_node.cpp',
   'src/aud_plate_node.cpp',
+  'src/aud_saturation_node.cpp',
   'src/aud_stereo_delay_node.cpp',
   'src/aud_tempo_delay_node.cpp',
   'src/aud_tremolo_node.cpp',

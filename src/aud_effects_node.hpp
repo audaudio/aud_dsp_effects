@@ -633,6 +633,7 @@ const AudNodeDescriptor& utilityDescriptor();
 const AudNodeDescriptor& eqDescriptor();
 const AudNodeDescriptor& compressorDescriptor();
 const AudNodeDescriptor& gateDescriptor();
+const AudNodeDescriptor& saturationDescriptor();
 
 }  // namespace aud_effects
 

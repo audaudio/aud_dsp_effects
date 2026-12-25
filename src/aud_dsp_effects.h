@@ -73,6 +73,10 @@ extern "C" {
 // A gate, both sides linked, that reports how far it lowers the gain.
 #define AUD_DSP_EFFECTS_GATE_TYPE_ID "aud.effects.gate"
 
+// A saturation, the hyperbolic tangent at four times the sample rate, with a
+// latency of 30 frames.
+#define AUD_DSP_EFFECTS_SATURATION_TYPE_ID "aud.effects.saturation"
+
 // ............................................................................
 // Parameters by index; their ids are stable
 
@@ -320,6 +324,20 @@ enum {
   // "bypass": 0 or 1, see above; default 0.
   AUD_GATE_PARAM_BYPASS = 6,
   AUD_GATE_NUM_PARAMS = 7,
+};
+
+// aud.effects.saturation
+enum {
+  // "drive": the gain into the curve in dB, 0 to 24; default 6.
+  AUD_SATURATION_PARAM_DRIVE = 0,
+  // "output": the gain of the saturated signal in dB, -24 to 24; default 0.
+  AUD_SATURATION_PARAM_OUTPUT = 1,
+  // "mix": the input (0) to the saturated signal (1); default 1. Both are
+  // later by the latency.
+  AUD_SATURATION_PARAM_MIX = 2,
+  // "bypass": 0 or 1, see above; default 0.
+  AUD_SATURATION_PARAM_BYPASS = 3,
+  AUD_SATURATION_NUM_PARAMS = 4,
 };
 
 // ............................................................................

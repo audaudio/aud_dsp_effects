@@ -72,6 +72,7 @@ final Map<String, Map<String, double>> _nodes = {
   AudTempoDelay.typeId: const {},
   AudLimiter.typeId: const {},
   AudTremolo.typeId: const {},
+  AudSaturation.typeId: const {},
   ..._strip,
 };
 

@@ -22,6 +22,7 @@ AUD_EXPORT int32_t aud_dsp_effects_register(const AudHostApi* host) {
       &aud_effects::eqDescriptor(),
       &aud_effects::compressorDescriptor(),
       &aud_effects::gateDescriptor(),
+      &aud_effects::saturationDescriptor(),
   };
   for (const AudNodeDescriptor* type : types) {
     const int32_t result = host->register_node_type(host->host, type);

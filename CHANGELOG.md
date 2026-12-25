@@ -8,10 +8,11 @@
 - Add the node aud.effects.eq and its curve
 - Add the node aud.effects.compressor
 - Add the node aud.effects.gate
+- Add the node aud.effects.saturation
 
-It opens at its threshold, closes 4 dB below it after a hold, and reports its reduction like the compressor
-The example's bench adds the time of a channel strip
-Add AudGate
+The hyperbolic tangent at four times the sample rate, with a latency of 30 frames the node reports
+Its dry signal is as late, so a mix does not comb
+Add AudSaturation
 
 ### Changed
 
