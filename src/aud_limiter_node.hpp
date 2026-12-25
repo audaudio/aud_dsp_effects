@@ -48,13 +48,14 @@ constexpr AudParamDescriptor kLimiterParams[AUD_LIMITER_NUM_PARAMS] = {
      kRamped, 0, 0},
     {sizeof(AudParamDescriptor), "gain", "Gain", "dB", -24.0f, 24.0f, 0.0f,
      kRamped, 0, 0},
+    kBypassParam,
 };
 
 // The look-ahead in seconds.
 constexpr double kLookaheadSeconds = 0.0015;
 
 // The most channels the limiter takes.
-constexpr uint32_t kLimiterMaxChannels = 16;
+constexpr uint32_t kLimiterMaxChannels = kMaxChannels;
 
 // The buses of the limiter: 1 to 16 channels.
 constexpr AudBusDescriptor kLimiterInputs[] = {
@@ -75,10 +76,11 @@ class AudLimiterNode : public AudEffectNode {
   // Creates a node with the parameters at their defaults.
   AudLimiterNode(const AudNodeDescriptor* descriptor, const AudHostApi* host);
 
-  // [control] The look-ahead in frames, by which the node delays.
-  uint32_t latency() const override { return lookahead_; }
-
  protected:
+  // The look-ahead, by which the node delays.
+  uint32_t latencyAt(double sampleRate) const override {
+    return limiterLookahead(sampleRate);
+  }
   int32_t allocate(const AudPrepareInfo& info, uint32_t inputs,
                    uint32_t outputs) override;
   void clear() override;
@@ -88,13 +90,6 @@ class AudLimiterNode : public AudEffectNode {
   uint32_t computeTail() const override { return lookahead_; }
 
  private:
-  // A linear gain of a dB value, computed again only when it changes.
-  struct Decibels {
-    float db = 1e30f;
-    float linear = 1.0f;
-    float of(float value);
-  };
-
   // Pushes the gain `required` of the next frame and returns the minimum
   // of the window.
   float slidingMinimum(float required);
@@ -118,10 +113,10 @@ class AudLimiterNode : public AudEffectNode {
   uint32_t boxPosition_ = 0;
   double boxSum_ = 0;
   // The parameters in their linear form.
-  Decibels gain_;
-  Decibels ceiling_;
-  Decibels ceilingEnd_;
-  Decibels gainEnd_;
+  AudDecibels gain_;
+  AudDecibels ceiling_;
+  AudDecibels ceilingEnd_;
+  AudDecibels gainEnd_;
   float release_ = -1.0f;
   float releaseCoefficient_ = 1.0f;
 };

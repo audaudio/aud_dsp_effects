@@ -41,14 +41,29 @@ void wet(Instance& node) {
   if (node.index("mix") >= 0) node.set("mix", 1.0f);
 }
 
+// What a chord at 0.5 stays below with every parameter at an end of its
+// range.
+float loudestOf(const std::string& id) {
+  // 24 dB of gain.
+  if (id == AUD_DSP_EFFECTS_UTILITY_TYPE_ID ||
+      id == AUD_DSP_EFFECTS_COMPRESSOR_TYPE_ID) {
+    return 16.0f;
+  }
+  // The curve ends at 1; 24 dB of gain and the overshoot of the filter.
+  if (id == AUD_DSP_EFFECTS_SATURATION_TYPE_ID) return 20.0f;
+  // Eight resonances of 20 dB at one frequency.
+  if (id == AUD_DSP_EFFECTS_EQ_TYPE_ID) return 5e7f;
+  return 4.0f;
+}
+
 }  // namespace
 
 // ############################################################################
 // Descriptors
 
-AUD_TEST(declares_six_node_types_on_abi_0_4) {
+AUD_TEST(declares_its_node_types_on_abi_0_4) {
   const Registry& registry = Registry::get();
-  AUD_CHECK(registry.count == 6);
+  AUD_CHECK(registry.count == 12);
   for (const std::string& id : typeIds()) {
     const AudNodeDescriptor* d = typeOf(id);
     AUD_CHECK(d != nullptr);
@@ -61,8 +76,9 @@ AUD_TEST(declares_six_node_types_on_abi_0_4) {
                           AUD_NODE_CAP_EVENTS | AUD_NODE_CAP_TAIL;
     AUD_CHECK((d->capabilities & caps) == caps);
     const bool limiter = id == AUD_DSP_EFFECTS_LIMITER_TYPE_ID;
+    const bool late = limiter || id == AUD_DSP_EFFECTS_SATURATION_TYPE_ID;
     const bool tempo = id == AUD_DSP_EFFECTS_TEMPO_DELAY_TYPE_ID;
-    AUD_CHECK(((d->capabilities & AUD_NODE_CAP_LATENCY) != 0) == limiter);
+    AUD_CHECK(((d->capabilities & AUD_NODE_CAP_LATENCY) != 0) == late);
     AUD_CHECK(((d->capabilities & AUD_NODE_CAP_TRANSPORT) != 0) == tempo);
     AUD_CHECK((d->capabilities & (AUD_NODE_CAP_STRINGS | AUD_NODE_CAP_STATE)) == 0);
     AUD_CHECK(d->num_input_buses == 1 && d->num_output_buses == 1);
@@ -197,12 +213,14 @@ AUD_TEST(clamps_values_out_of_range_and_no_numbers) {
     for (float value : {-1e9f, 1e9f, std::nanf(""), INFINITY, -INFINITY}) {
       Instance node(id);
       for (uint32_t p = 0; p < node.type->num_params; ++p) {
+        // A bypassed node renders nothing that could go wrong.
+        if (std::string(node.type->params[p].id) == "bypass") continue;
         node.set(node.type->params[p].id, value);
       }
       const Channels out = node.renderSignal(chord(9600, 0.5f));
       AUD_CHECK(allFinite(out));
-      AUD_CHECK(peak(out[0]) < 4.0f);
-      AUD_CHECK(node.tail() > 0 || id == AUD_DSP_EFFECTS_TREMOLO_TYPE_ID);
+      AUD_CHECK(peak(out[0]) < loudestOf(id));
+      AUD_CHECK(node.tail() > 0 || Instance(id).tail() == 0);
     }
   }
 }

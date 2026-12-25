@@ -38,8 +38,12 @@ abstract final class AudLimiter {
   /// The input gain in dB, -24 to 24; default 0.
   static const String gain = 'gain';
 
+  /// Whether the node hands its input through, 0 or 1; default 0. The switch
+  /// fades over 5 ms and keeps the latency; a bypassed node forgets its state.
+  static const String bypass = 'bypass';
+
   /// The parameter ids in the order of their indices.
-  static const List<String> params = [ceiling, release, gain];
+  static const List<String> params = [ceiling, release, gain, bypass];
 
   /// The parameters as the node declares them, in the order of their
   /// indices: ranges, defaults and flags.
@@ -70,6 +74,7 @@ abstract final class AudLimiter {
       max: 24,
       ramped: true,
     ),
+    AudParamDescriptor(id: bypass, name: 'Bypass', boolean: true),
   ];
 
   // ...........................................................................

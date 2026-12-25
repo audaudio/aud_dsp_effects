@@ -60,6 +60,42 @@ void main() {
       params: AudTremolo.params,
       descriptors: AudTremolo.paramDescriptors,
     ),
+    (
+      typeId: AudUtility.typeId,
+      version: AudUtility.version,
+      params: AudUtility.params,
+      descriptors: AudUtility.paramDescriptors,
+    ),
+    (
+      typeId: AudEqualizer.typeId,
+      version: AudEqualizer.version,
+      params: AudEqualizer.params,
+      descriptors: AudEqualizer.paramDescriptors,
+    ),
+    (
+      typeId: AudCompressor.typeId,
+      version: AudCompressor.version,
+      params: AudCompressor.params,
+      descriptors: AudCompressor.paramDescriptors,
+    ),
+    (
+      typeId: AudGate.typeId,
+      version: AudGate.version,
+      params: AudGate.params,
+      descriptors: AudGate.paramDescriptors,
+    ),
+    (
+      typeId: AudSaturation.typeId,
+      version: AudSaturation.version,
+      params: AudSaturation.params,
+      descriptors: AudSaturation.paramDescriptors,
+    ),
+    (
+      typeId: AudChorus.typeId,
+      version: AudChorus.version,
+      params: AudChorus.params,
+      descriptors: AudChorus.paramDescriptors,
+    ),
   ];
 
   group('AudDspEffects', () {
@@ -127,7 +163,7 @@ void main() {
           expect(capabilities.state, isFalse, reason: reason);
           expect(
             capabilities.latency,
-            node.typeId == AudLimiter.typeId,
+            [AudLimiter.typeId, AudSaturation.typeId].contains(node.typeId),
             reason: reason,
           );
           expect(

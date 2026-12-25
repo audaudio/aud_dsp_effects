@@ -9,9 +9,9 @@ import 'package:hooks/hooks.dart';
 import 'package:record_use/record_use.dart';
 
 // Keeps the native library of the effects in a profile or release build only
-// when the app uses it (interop-001): the members of AudDspEffects and
-// AudEffectsBench, the only Dart code that calls into the library, are
-// recorded with @RecordUse. Without recordings the library stays, since
+// when the app uses it (interop-001): the members of AudDspEffects,
+// AudEqualizerResponse and AudEffectsBench, the only Dart code that calls
+// into the library, are recorded with @RecordUse. Without recordings the library stays, since
 // nothing says it is unused.
 void main(List<String> args) async {
   await link(args, (input, output) async {
@@ -38,15 +38,22 @@ const String effectsLibrary =
 const String benchLibrary =
     'package:aud_dsp_effects/src/aud_effects_bench.dart';
 
+/// The library of `AudEqualizerResponse`.
+const String responseLibrary =
+    'package:aud_dsp_effects/src/aud_equalizer_response.dart';
+
 const _effects = Class('AudDspEffects', Library(effectsLibrary));
 
 const _bench = Class('AudEffectsBench', Library(benchLibrary));
+
+const _response = Class('AudEqualizerResponse', Library(responseLibrary));
 
 /// The members of the package that call into its native library.
 const List<DefinitionWithStaticCalls> effectsMembers = [
   Getter('register', _effects),
   Method('registerWith', _effects),
   Method('measure', _bench),
+  Method('decibels', _response),
 ];
 
 /// Whether an app with the recorded [uses] needs the native library.

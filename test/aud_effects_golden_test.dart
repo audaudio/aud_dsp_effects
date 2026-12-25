@@ -124,6 +124,73 @@ void main() {
         AudTremolo.typeId,
         {AudTremolo.rate: 8, AudTremolo.depth: 0.8},
       ),
+      'utility': (
+        AudUtility.typeId,
+        {
+          AudUtility.gain: 3,
+          AudUtility.invertRight: 1,
+          AudUtility.width: 1.5,
+          AudUtility.lowCutOn: 1,
+          AudUtility.lowCut: 200,
+          AudUtility.lowCutSlope: AudUtility.slope24,
+          AudUtility.highCutOn: 1,
+          AudUtility.highCut: 6000,
+        },
+      ),
+      'eq': (
+        AudEqualizer.typeId,
+        AudEqualizer.paramsOf(const [
+          AudEqBand(type: AudEqBandType.lowCut, frequency: 60),
+          AudEqBand(type: AudEqBandType.lowShelf, frequency: 250, gain: -6),
+          AudEqBand(
+            type: AudEqBandType.peak,
+            frequency: 330,
+            gain: 9,
+            quality: 4,
+          ),
+          AudEqBand(type: AudEqBandType.notch, frequency: 1000, quality: 2),
+          AudEqBand(type: AudEqBandType.highShelf, frequency: 4000, gain: 6),
+          AudEqBand(type: AudEqBandType.highCut, frequency: 12000),
+        ]),
+      ),
+      'compressor': (
+        AudCompressor.typeId,
+        {
+          AudCompressor.threshold: -30,
+          AudCompressor.ratio: 8,
+          AudCompressor.attack: 0.002,
+          AudCompressor.release: 0.05,
+          AudCompressor.makeup: 6,
+          AudCompressor.mix: 0.9,
+        },
+      ),
+      'gate': (
+        AudGate.typeId,
+        {
+          AudGate.threshold: -15,
+          AudGate.range: 30,
+          AudGate.attack: 0.005,
+          AudGate.hold: 0.005,
+          AudGate.release: 0.05,
+        },
+      ),
+      'saturation': (
+        AudSaturation.typeId,
+        {
+          AudSaturation.drive: 18,
+          AudSaturation.output: -6,
+          AudSaturation.mix: 0.8,
+        },
+      ),
+      'chorus': (
+        AudChorus.typeId,
+        {
+          AudChorus.rate: 2,
+          AudChorus.depth: 0.6,
+          AudChorus.feedback: 0.3,
+          AudChorus.mix: 0.5,
+        },
+      ),
     };
     for (final MapEntry(key: name, value: (typeId, params)) in cases.entries) {
       test(name, () {

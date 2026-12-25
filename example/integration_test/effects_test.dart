@@ -13,7 +13,8 @@
 // - EFFECTS_BENCH: the render time of every node of the package, timed
 //   through its vtable by AudEffectsBench at the sample rate and the block
 //   of the engine and at 48 kHz, 256 frames: mean, p99 and max µs per block
-//   and their share of the block;
+//   and their share of the block, and the mean of a channel strip - utility,
+//   equalizer with eight bands, gate and compressor at work;
 // - EFFECTS_CHAIN: the chord of the page - eight saws peaking at full scale
 //   at most - live for AUD_MEASURE_SECONDS (default 10) each, first straight
 //   to the output, then through stereo delay -> plate -> limiter with a
@@ -50,15 +51,31 @@ const _seconds = int.fromEnvironment('AUD_MEASURE_SECONDS', defaultValue: 10);
 // The drive into the limiter in dB: the chord 12 dB over full scale.
 const _driveDb = 12.0;
 
-// The node types the bench measures.
-const _nodeTypes = [
-  AudFreeverb.typeId,
-  AudPlateReverb.typeId,
-  AudStereoDelay.typeId,
-  AudTempoDelay.typeId,
-  AudLimiter.typeId,
-  AudTremolo.typeId,
-];
+// The nodes of a channel strip and the parameters that make them work.
+final Map<String, Map<String, double>> _strip = {
+  AudUtility.typeId: {AudUtility.lowCutOn: 1, AudUtility.highCutOn: 1},
+  AudEqualizer.typeId: {
+    for (var band = 0; band < AudEqualizer.numBands; band++) ...{
+      AudEqualizer.on(band): 1,
+      AudEqualizer.gain(band): 3,
+    },
+  },
+  AudGate.typeId: const {},
+  AudCompressor.typeId: {AudCompressor.threshold: -30},
+};
+
+// The node types the bench measures, with their parameters.
+final Map<String, Map<String, double>> _nodes = {
+  AudFreeverb.typeId: const {},
+  AudPlateReverb.typeId: const {},
+  AudStereoDelay.typeId: const {},
+  AudTempoDelay.typeId: const {},
+  AudLimiter.typeId: const {},
+  AudTremolo.typeId: const {},
+  AudSaturation.typeId: const {},
+  AudChorus.typeId: const {},
+  ..._strip,
+};
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -195,12 +212,13 @@ void main() {
       (sampleRate: 48000.0, frames: 256),
     ];
     final results = [
-      for (final typeId in _nodeTypes)
+      for (final MapEntry(key: typeId, value: params) in _nodes.entries)
         for (final config in configs)
           AudEffectsBench.measure(
             typeId,
             sampleRate: config.sampleRate,
             frames: config.frames,
+            params: params,
           ),
     ];
     final bench = {
@@ -218,6 +236,22 @@ void main() {
             'meanShare': round(result.meanShare, 6),
             'p99Share': round(result.p99Share, 6),
             'maxShare': round(result.maxShare, 6),
+          },
+      ],
+      'strip': [
+        for (final (index, config) in configs.indexed)
+          {
+            'sampleRate': config.sampleRate,
+            'frames': config.frames,
+            'meanUs': round(
+              [
+                    for (var i = index; i < results.length; i += configs.length)
+                      if (_strip.containsKey(results[i].typeId))
+                        results[i].meanNs,
+                  ].fold(0.0, (sum, ns) => sum + ns) /
+                  1000,
+              2,
+            ),
           },
       ],
     };

@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.0 - 2026-12-25
+
+### Added
+
+- Add the node aud.effects.utility
+- Add the node aud.effects.eq and its curve
+- Add the node aud.effects.compressor
+- Add the node aud.effects.gate
+- Add the node aud.effects.saturation
+- Add the node aud.effects.chorus
+
+### Changed
+
+- Give every effect a bypass
+- Describe the strip effects and show them in the example
+- Drop a sample that is no number in the filters
+
 ## 1.0.1 - 2026-12-25
 
 ### Changed

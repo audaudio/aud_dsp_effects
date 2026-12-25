@@ -73,6 +73,7 @@ void main() {
           AudTempoDelay.feedback: bindings.AUD_TEMPO_DELAY_PARAM_FEEDBACK,
           AudTempoDelay.mix: bindings.AUD_TEMPO_DELAY_PARAM_MIX,
           AudTempoDelay.pingPong: bindings.AUD_TEMPO_DELAY_PARAM_PING_PONG,
+          AudTempoDelay.bypass: bindings.AUD_TEMPO_DELAY_PARAM_BYPASS,
         },
       );
       expect(

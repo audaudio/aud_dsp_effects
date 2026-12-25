@@ -4,13 +4,15 @@
 // Use of this source code is governed by terms that can be
 // found in the LICENSE file in the root of this package.
 
+import 'dart:math';
+
 import 'package:aud_audio/aud_audio.dart';
 import 'package:material_ui/material_ui.dart';
 
 // #############################################################################
 /// The control of one parameter as its node declares it: a switch for a
-/// boolean, a slider with steps for a stepped one, a slider otherwise; the
-/// name, the value and the unit above it.
+/// boolean, a slider with steps for a stepped one, a slider otherwise - for
+/// a frequency even in octaves; the name, the value and the unit above it.
 class ParamSlider extends StatelessWidget {
   /// Creates the control of [param] at [value].
   ///
@@ -64,13 +66,23 @@ class ParamSlider extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text('$name ${format(param, value)}'),
-        Slider(
-          value: value.clamp(low, high),
-          min: low,
-          max: high,
-          divisions: param.stepped && param.steps > 1 ? param.steps - 1 : null,
-          onChanged: onChanged,
-        ),
+        if (param.unit == 'Hz' && high >= 1000)
+          // A frequency over octaves: even steps to the ear.
+          Slider(
+            value: log(value.clamp(low, high) / low),
+            max: log(high / low),
+            onChanged: (x) => onChanged((low * exp(x)).clamp(low, high)),
+          )
+        else
+          Slider(
+            value: value.clamp(low, high),
+            min: low,
+            max: high,
+            divisions: param.stepped && param.steps > 1
+                ? param.steps - 1
+                : null,
+            onChanged: onChanged,
+          ),
       ],
     );
   }

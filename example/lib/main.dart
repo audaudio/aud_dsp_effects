@@ -9,13 +9,14 @@ import 'package:aud_dsp_effects/aud_dsp_effects_ffi.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'effects_page.dart';
+import 'strip_page.dart';
 
 void main() => runApp(const EffectsApp());
 
 // #############################################################################
 /// The example of `aud_dsp_effects` on the engine of `aud_audio`: a chord
 /// through the stereo delay, a reverb and the limiter, with the numbers of
-/// the engine.
+/// the engine, and on a second page through the effects of a channel strip.
 class EffectsApp extends StatefulWidget {
   /// Creates the app; [config] replaces the engine's configuration and
   /// [effects] false starts the chord without the effects (tests).
@@ -23,6 +24,7 @@ class EffectsApp extends StatefulWidget {
     super.key,
     this.config = const AudEngineConfig(),
     this.effects = true,
+    this.strip = false,
   });
 
   /// The configuration of the engine.
@@ -30,6 +32,9 @@ class EffectsApp extends StatefulWidget {
 
   /// Whether the chord starts with the effects.
   final bool effects;
+
+  /// Whether the app starts on the page of the strip.
+  final bool strip;
 
   @override
   State<EffectsApp> createState() => EffectsAppState();
@@ -46,6 +51,8 @@ class EffectsAppState extends State<EffectsApp> {
     ],
   );
 
+  late bool _strip = widget.strip;
+
   @override
   void dispose() {
     engine.dispose();
@@ -58,7 +65,20 @@ class EffectsAppState extends State<EffectsApp> {
     theme: ThemeData(colorSchemeSeed: Colors.teal, useMaterial3: true),
     home: Scaffold(
       appBar: AppBar(title: const Text('aud_dsp_effects')),
-      body: EffectsPage(engine: engine, effects: widget.effects),
+      body: _strip
+          ? StripPage(engine: engine)
+          : EffectsPage(engine: engine, effects: widget.effects),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _strip ? 1 : 0,
+        onDestinationSelected: (index) => setState(() => _strip = index == 1),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.speaker_outlined),
+            label: 'Master',
+          ),
+          NavigationDestination(icon: Icon(Icons.tune), label: 'Strip'),
+        ],
+      ),
     ),
   );
 }

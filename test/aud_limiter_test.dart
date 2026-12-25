@@ -52,6 +52,7 @@ void main() {
           AudLimiter.ceiling: bindings.AUD_LIMITER_PARAM_CEILING,
           AudLimiter.release: bindings.AUD_LIMITER_PARAM_RELEASE,
           AudLimiter.gain: bindings.AUD_LIMITER_PARAM_GAIN,
+          AudLimiter.bypass: bindings.AUD_LIMITER_PARAM_BYPASS,
         },
       );
     });

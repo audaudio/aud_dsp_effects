@@ -36,16 +36,88 @@ external int aud_dsp_effects_bench_run(
   ffi.Pointer<AudEffectsBenchResult> result,
 );
 
+/// [any] Fills `decibels` with the gain of an equalizer at `count`
+/// `frequencies` in Hz, at least -200 dB: the curve of the node, without a
+/// node. `values` holds the parameters of its first bands in the order of
+/// their indices, `num_values` a multiple of AUD_EQ_PARAMS_PER_BAND; the bands
+/// it leaves out are off, and a value out of range counts like in the node.
+/// Allocates nothing and does not block. AUD_OK, or AUD_ERROR_INVALID_ARGUMENT
+/// for a missing array, another number of values or a sample rate that is none.
+@ffi.Native<
+  ffi.Int32 Function(
+    ffi.Pointer<ffi.Float>,
+    ffi.Uint32,
+    ffi.Double,
+    ffi.Pointer<ffi.Float>,
+    ffi.Uint32,
+    ffi.Pointer<ffi.Float>,
+  )
+>()
+external int aud_dsp_effects_eq_response(
+  ffi.Pointer<ffi.Float> values,
+  int num_values,
+  double sample_rate,
+  ffi.Pointer<ffi.Float> frequencies,
+  int count,
+  ffi.Pointer<ffi.Float> decibels,
+);
+
 /// [control] Registers the node types with the host api of an engine; AUD_OK
 /// or the first error code. An AudRegisterFunction.
 @ffi.Native<ffi.Int32 Function(ffi.Pointer<core.AudHostApi>)>()
 external int aud_dsp_effects_register(ffi.Pointer<core.AudHostApi> host);
 
+const int AUD_CHORUS_NUM_PARAMS = 5;
+
+const int AUD_CHORUS_PARAM_BYPASS = 4;
+
+const int AUD_CHORUS_PARAM_DEPTH = 1;
+
+const int AUD_CHORUS_PARAM_FEEDBACK = 2;
+
+const int AUD_CHORUS_PARAM_MIX = 3;
+
+const int AUD_CHORUS_PARAM_RATE = 0;
+
+const int AUD_COMPRESSOR_NUM_PARAMS = 9;
+
+const int AUD_COMPRESSOR_PARAM_ATTACK = 2;
+
+const int AUD_COMPRESSOR_PARAM_BYPASS = 8;
+
+const int AUD_COMPRESSOR_PARAM_INTERVAL = 7;
+
+const int AUD_COMPRESSOR_PARAM_KNEE = 4;
+
+const int AUD_COMPRESSOR_PARAM_MAKEUP = 5;
+
+const int AUD_COMPRESSOR_PARAM_MIX = 6;
+
+const int AUD_COMPRESSOR_PARAM_RATIO = 1;
+
+const int AUD_COMPRESSOR_PARAM_RELEASE = 3;
+
+const int AUD_COMPRESSOR_PARAM_THRESHOLD = 0;
+
+const int AUD_CUT_SLOPE_12 = 0;
+
+const int AUD_CUT_SLOPE_24 = 1;
+
+const String AUD_DSP_EFFECTS_CHORUS_TYPE_ID = 'aud.effects.chorus';
+
+const String AUD_DSP_EFFECTS_COMPRESSOR_TYPE_ID = 'aud.effects.compressor';
+
+const String AUD_DSP_EFFECTS_EQ_TYPE_ID = 'aud.effects.eq';
+
 const String AUD_DSP_EFFECTS_FREEVERB_TYPE_ID = 'aud.effects.freeverb';
+
+const String AUD_DSP_EFFECTS_GATE_TYPE_ID = 'aud.effects.gate';
 
 const String AUD_DSP_EFFECTS_LIMITER_TYPE_ID = 'aud.effects.limiter';
 
 const String AUD_DSP_EFFECTS_PLATE_TYPE_ID = 'aud.effects.plate';
+
+const String AUD_DSP_EFFECTS_SATURATION_TYPE_ID = 'aud.effects.saturation';
 
 const String AUD_DSP_EFFECTS_STEREO_DELAY_TYPE_ID = 'aud.effects.stereo_delay';
 
@@ -53,7 +125,43 @@ const String AUD_DSP_EFFECTS_TEMPO_DELAY_TYPE_ID = 'aud.effects.tempo_delay';
 
 const String AUD_DSP_EFFECTS_TREMOLO_TYPE_ID = 'aud.effects.tremolo';
 
-const int AUD_FREEVERB_NUM_PARAMS = 4;
+const String AUD_DSP_EFFECTS_UTILITY_TYPE_ID = 'aud.effects.utility';
+
+const int AUD_EQ_NUM_BANDS = 8;
+
+const int AUD_EQ_NUM_PARAMS = 41;
+
+const int AUD_EQ_NUM_TYPES = 6;
+
+const int AUD_EQ_PARAMS_PER_BAND = 5;
+
+const int AUD_EQ_PARAM_BYPASS = 40;
+
+const int AUD_EQ_PARAM_FREQUENCY = 2;
+
+const int AUD_EQ_PARAM_GAIN = 3;
+
+const int AUD_EQ_PARAM_ON = 0;
+
+const int AUD_EQ_PARAM_QUALITY = 4;
+
+const int AUD_EQ_PARAM_TYPE = 1;
+
+const int AUD_EQ_TYPE_HIGH_CUT = 5;
+
+const int AUD_EQ_TYPE_HIGH_SHELF = 4;
+
+const int AUD_EQ_TYPE_LOW_CUT = 0;
+
+const int AUD_EQ_TYPE_LOW_SHELF = 1;
+
+const int AUD_EQ_TYPE_NOTCH = 3;
+
+const int AUD_EQ_TYPE_PEAK = 2;
+
+const int AUD_FREEVERB_NUM_PARAMS = 5;
+
+const int AUD_FREEVERB_PARAM_BYPASS = 4;
 
 const int AUD_FREEVERB_PARAM_DAMPING = 1;
 
@@ -63,7 +171,25 @@ const int AUD_FREEVERB_PARAM_ROOM_SIZE = 0;
 
 const int AUD_FREEVERB_PARAM_WIDTH = 2;
 
-const int AUD_LIMITER_NUM_PARAMS = 3;
+const int AUD_GATE_NUM_PARAMS = 7;
+
+const int AUD_GATE_PARAM_ATTACK = 2;
+
+const int AUD_GATE_PARAM_BYPASS = 6;
+
+const int AUD_GATE_PARAM_HOLD = 3;
+
+const int AUD_GATE_PARAM_INTERVAL = 5;
+
+const int AUD_GATE_PARAM_RANGE = 1;
+
+const int AUD_GATE_PARAM_RELEASE = 4;
+
+const int AUD_GATE_PARAM_THRESHOLD = 0;
+
+const int AUD_LIMITER_NUM_PARAMS = 4;
+
+const int AUD_LIMITER_PARAM_BYPASS = 3;
 
 const int AUD_LIMITER_PARAM_CEILING = 0;
 
@@ -71,9 +197,11 @@ const int AUD_LIMITER_PARAM_GAIN = 2;
 
 const int AUD_LIMITER_PARAM_RELEASE = 1;
 
-const int AUD_PLATE_NUM_PARAMS = 5;
+const int AUD_PLATE_NUM_PARAMS = 6;
 
 const int AUD_PLATE_PARAM_BANDWIDTH = 1;
+
+const int AUD_PLATE_PARAM_BYPASS = 5;
 
 const int AUD_PLATE_PARAM_DAMPING = 3;
 
@@ -83,7 +211,19 @@ const int AUD_PLATE_PARAM_MIX = 4;
 
 const int AUD_PLATE_PARAM_PRE_DELAY = 0;
 
-const int AUD_STEREO_DELAY_NUM_PARAMS = 4;
+const int AUD_SATURATION_NUM_PARAMS = 4;
+
+const int AUD_SATURATION_PARAM_BYPASS = 3;
+
+const int AUD_SATURATION_PARAM_DRIVE = 0;
+
+const int AUD_SATURATION_PARAM_MIX = 2;
+
+const int AUD_SATURATION_PARAM_OUTPUT = 1;
+
+const int AUD_STEREO_DELAY_NUM_PARAMS = 5;
+
+const int AUD_STEREO_DELAY_PARAM_BYPASS = 4;
 
 const int AUD_STEREO_DELAY_PARAM_FEEDBACK = 1;
 
@@ -127,7 +267,9 @@ const int AUD_TEMPO_DELAY_DIVISION_8T = 4;
 
 const int AUD_TEMPO_DELAY_NUM_DIVISIONS = 16;
 
-const int AUD_TEMPO_DELAY_NUM_PARAMS = 4;
+const int AUD_TEMPO_DELAY_NUM_PARAMS = 5;
+
+const int AUD_TEMPO_DELAY_PARAM_BYPASS = 4;
 
 const int AUD_TEMPO_DELAY_PARAM_DIVISION = 0;
 
@@ -137,11 +279,37 @@ const int AUD_TEMPO_DELAY_PARAM_MIX = 2;
 
 const int AUD_TEMPO_DELAY_PARAM_PING_PONG = 3;
 
-const int AUD_TREMOLO_NUM_PARAMS = 2;
+const int AUD_TREMOLO_NUM_PARAMS = 3;
+
+const int AUD_TREMOLO_PARAM_BYPASS = 2;
 
 const int AUD_TREMOLO_PARAM_DEPTH = 1;
 
 const int AUD_TREMOLO_PARAM_RATE = 0;
+
+const int AUD_UTILITY_NUM_PARAMS = 11;
+
+const int AUD_UTILITY_PARAM_BYPASS = 10;
+
+const int AUD_UTILITY_PARAM_GAIN = 0;
+
+const int AUD_UTILITY_PARAM_HIGH_CUT = 8;
+
+const int AUD_UTILITY_PARAM_HIGH_CUT_ON = 7;
+
+const int AUD_UTILITY_PARAM_HIGH_CUT_SLOPE = 9;
+
+const int AUD_UTILITY_PARAM_INVERT_LEFT = 1;
+
+const int AUD_UTILITY_PARAM_INVERT_RIGHT = 2;
+
+const int AUD_UTILITY_PARAM_LOW_CUT = 5;
+
+const int AUD_UTILITY_PARAM_LOW_CUT_ON = 4;
+
+const int AUD_UTILITY_PARAM_LOW_CUT_SLOPE = 6;
+
+const int AUD_UTILITY_PARAM_WIDTH = 3;
 
 /// What aud_dsp_effects_bench_run measures: a node of `type_id` prepared for
 /// `sample_rate` and blocks of `frames`, with `channels` input channels and

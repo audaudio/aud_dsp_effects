@@ -57,6 +57,7 @@ void main() {
           AudPlateReverb.decay: bindings.AUD_PLATE_PARAM_DECAY,
           AudPlateReverb.damping: bindings.AUD_PLATE_PARAM_DAMPING,
           AudPlateReverb.mix: bindings.AUD_PLATE_PARAM_MIX,
+          AudPlateReverb.bypass: bindings.AUD_PLATE_PARAM_BYPASS,
         },
       );
     });

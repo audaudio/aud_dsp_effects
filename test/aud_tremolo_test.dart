@@ -23,6 +23,7 @@ void main() {
         {
           AudTremolo.rate: bindings.AUD_TREMOLO_PARAM_RATE,
           AudTremolo.depth: bindings.AUD_TREMOLO_PARAM_DEPTH,
+          AudTremolo.bypass: bindings.AUD_TREMOLO_PARAM_BYPASS,
         },
       );
     });
