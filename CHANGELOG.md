@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 - 2026-12-25
 
 ### Added
 
@@ -10,10 +10,6 @@
 - Add the node aud.effects.gate
 - Add the node aud.effects.saturation
 - Add the node aud.effects.chorus
-
-The modulated delay of DunneAudioKit, MIT, with exact slow rates and its full longest delay
-The sides swing a quarter of a period apart, so a mono input becomes wide
-Add AudChorus; the example's strip ends with it
 
 ### Changed
 
@@ -54,7 +50,6 @@ Add AudChorus; the example's strip ends with it
 
 - Upgrade the git dependencies to their published versions
 
-
 ## 0.3.0 - 2026-10-28
 
 ### Changed
@@ -86,7 +81,6 @@ Add AudChorus; the example's strip ends with it
 - Drop the lock file of the example, the package lock covers it
 
 - Keep test within the test_api that flutter_test pins
-
 
 ## 0.2.4 - 2026-10-24
 
