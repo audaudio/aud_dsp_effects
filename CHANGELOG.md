@@ -7,10 +7,11 @@
 - Add the node aud.effects.utility
 - Add the node aud.effects.eq and its curve
 - Add the node aud.effects.compressor
+- Add the node aud.effects.gate
 
-A soft knee and a smooth decoupled peak detector in dB, both sides linked, without look-ahead
-It reports its largest reduction as the message /reduction, which AudGainReduction reads
-Add AudCompressor
+It opens at its threshold, closes 4 dB below it after a hold, and reports its reduction like the compressor
+The example's bench adds the time of a channel strip
+Add AudGate
 
 ### Changed
 

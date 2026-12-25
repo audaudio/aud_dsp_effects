@@ -164,6 +164,16 @@ void main() {
           AudCompressor.mix: 0.9,
         },
       ),
+      'gate': (
+        AudGate.typeId,
+        {
+          AudGate.threshold: -15,
+          AudGate.range: 30,
+          AudGate.attack: 0.005,
+          AudGate.hold: 0.005,
+          AudGate.release: 0.05,
+        },
+      ),
     };
     for (final MapEntry(key: name, value: (typeId, params)) in cases.entries) {
       test(name, () {

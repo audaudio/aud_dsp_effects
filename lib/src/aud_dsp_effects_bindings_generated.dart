@@ -97,6 +97,8 @@ const String AUD_DSP_EFFECTS_EQ_TYPE_ID = 'aud.effects.eq';
 
 const String AUD_DSP_EFFECTS_FREEVERB_TYPE_ID = 'aud.effects.freeverb';
 
+const String AUD_DSP_EFFECTS_GATE_TYPE_ID = 'aud.effects.gate';
+
 const String AUD_DSP_EFFECTS_LIMITER_TYPE_ID = 'aud.effects.limiter';
 
 const String AUD_DSP_EFFECTS_PLATE_TYPE_ID = 'aud.effects.plate';
@@ -152,6 +154,22 @@ const int AUD_FREEVERB_PARAM_MIX = 3;
 const int AUD_FREEVERB_PARAM_ROOM_SIZE = 0;
 
 const int AUD_FREEVERB_PARAM_WIDTH = 2;
+
+const int AUD_GATE_NUM_PARAMS = 7;
+
+const int AUD_GATE_PARAM_ATTACK = 2;
+
+const int AUD_GATE_PARAM_BYPASS = 6;
+
+const int AUD_GATE_PARAM_HOLD = 3;
+
+const int AUD_GATE_PARAM_INTERVAL = 5;
+
+const int AUD_GATE_PARAM_RANGE = 1;
+
+const int AUD_GATE_PARAM_RELEASE = 4;
+
+const int AUD_GATE_PARAM_THRESHOLD = 0;
 
 const int AUD_LIMITER_NUM_PARAMS = 4;
 

@@ -70,6 +70,9 @@ extern "C" {
 // it lowers the gain.
 #define AUD_DSP_EFFECTS_COMPRESSOR_TYPE_ID "aud.effects.compressor"
 
+// A gate, both sides linked, that reports how far it lowers the gain.
+#define AUD_DSP_EFFECTS_GATE_TYPE_ID "aud.effects.gate"
+
 // ............................................................................
 // Parameters by index; their ids are stable
 
@@ -292,6 +295,31 @@ enum {
   // "bypass": 0 or 1, see above; default 0.
   AUD_COMPRESSOR_PARAM_BYPASS = 8,
   AUD_COMPRESSOR_NUM_PARAMS = 9,
+};
+
+// aud.effects.gate
+enum {
+  // "threshold": the level that opens it in dBFS, -80 to 0; default -40. It
+  // closes 4 dB below, so that a level around it does not chatter.
+  AUD_GATE_PARAM_THRESHOLD = 0,
+  // "range": how far the closed gate lowers the gain in dB, 0 to 80;
+  // default 80.
+  AUD_GATE_PARAM_RANGE = 1,
+  // "attack": the time from closed to open in seconds, 0.0001 to 0.1;
+  // default 0.001.
+  AUD_GATE_PARAM_ATTACK = 2,
+  // "hold": how long it stays open once the input is quiet in seconds, 0 to
+  // 2; default 0.05.
+  AUD_GATE_PARAM_HOLD = 3,
+  // "release": the time from open to closed in seconds, 0.005 to 2; default
+  // 0.1.
+  AUD_GATE_PARAM_RELEASE = 4,
+  // "interval": the time between two messages "/reduction", as for the
+  // compressor; default 0, none.
+  AUD_GATE_PARAM_INTERVAL = 5,
+  // "bypass": 0 or 1, see above; default 0.
+  AUD_GATE_PARAM_BYPASS = 6,
+  AUD_GATE_NUM_PARAMS = 7,
 };
 
 // ............................................................................

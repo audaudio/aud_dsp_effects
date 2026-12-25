@@ -78,6 +78,12 @@ void main() {
       params: AudCompressor.params,
       descriptors: AudCompressor.paramDescriptors,
     ),
+    (
+      typeId: AudGate.typeId,
+      version: AudGate.version,
+      params: AudGate.params,
+      descriptors: AudGate.paramDescriptors,
+    ),
   ];
 
   group('AudDspEffects', () {

@@ -24,6 +24,7 @@ void main() {
         AudUtility.typeId,
         AudEqualizer.typeId,
         AudCompressor.typeId,
+        AudGate.typeId,
       ]) {
         test('times $typeId block by block', () {
           final result = AudEffectsBench.measure(
@@ -63,6 +64,7 @@ void main() {
           (AudUtility.typeId, {AudUtility.lowCutOn: 1.0}),
           (AudEqualizer.typeId, {AudEqualizer.on(2): 1.0}),
           (AudCompressor.typeId, <String, double>{}),
+          (AudGate.typeId, {AudGate.threshold: -12.0, AudGate.hold: 0.0}),
         ]) {
           expect(
             fastest(typeId, {...params, 'bypass': 1}),

@@ -101,6 +101,44 @@ AUD_TEST(renders_the_master_chain_of_an_app) {
   AUD_CHECK(stats.output_peak <= ceiling);
 }
 
+AUD_TEST(renders_a_strip) {
+  // The effects of a channel in their usual order, all at work.
+  Graph g;
+  const int32_t utility = g.node(AUD_DSP_EFFECTS_UTILITY_TYPE_ID);
+  const int32_t eq = g.node(AUD_DSP_EFFECTS_EQ_TYPE_ID);
+  const int32_t gate = g.node(AUD_DSP_EFFECTS_GATE_TYPE_ID);
+  const int32_t compressor = g.node(AUD_DSP_EFFECTS_COMPRESSOR_TYPE_ID);
+  g.param(utility, AUD_UTILITY_PARAM_LOW_CUT_ON, 1.0f);
+  for (uint32_t band = 0; band < AUD_EQ_NUM_BANDS; ++band) {
+    const uint32_t first = band * AUD_EQ_PARAMS_PER_BAND;
+    g.param(eq, first + AUD_EQ_PARAM_ON, 1.0f);
+    g.param(eq, first + AUD_EQ_PARAM_GAIN, 3.0f);
+  }
+  g.param(compressor, AUD_COMPRESSOR_PARAM_THRESHOLD, -30.0f);
+  g.param(gate, AUD_GATE_PARAM_INTERVAL, 0.1f);
+  g.param(compressor, AUD_COMPRESSOR_PARAM_INTERVAL, 0.1f);
+  g.chain({utility, eq, gate, compressor});
+  AUD_CHECK(aud_graph_output_latency(g.graph) == 0);
+  const Channels out =
+      g.renderLive({chord(48000, 0.5f), chord(48000, 0.5f, kRate, 0.9)});
+  AUD_CHECK(allFinite(out));
+  AUD_CHECK(peak(out[0], 24000) > 0.01f && peak(out[0], 24000) < 0.5f);
+  // Both nodes report ten times a second; the open gate reduces nothing.
+  std::vector<AudGraphMessage> messages(64);
+  for (AudGraphMessage& message : messages) {
+    message.struct_size = sizeof(AudGraphMessage);
+  }
+  const int32_t count = aud_graph_take_messages(
+      g.graph, messages.data(), static_cast<uint32_t>(messages.size()));
+  AUD_CHECK(count == 20);
+  for (int32_t i = 0; i < count; ++i) {
+    AUD_CHECK(messages[i].node == gate || messages[i].node == compressor);
+  }
+  // The gate closes once the input ends.
+  const Channels quiet = g.renderLive({silence(48000), silence(48000)});
+  AUD_CHECK(peak(quiet[0], 24000) < 1e-6f);
+}
+
 AUD_TEST(takes_a_mono_input_on_the_engine) {
   for (const std::string& id : typeIds()) {
     Graph g;

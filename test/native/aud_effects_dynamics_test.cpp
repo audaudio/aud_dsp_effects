@@ -169,10 +169,96 @@ AUD_TEST(compressor_survives_what_is_no_number) {
 }
 
 // ############################################################################
+// Gate
+
+AUD_TEST(gate_lets_a_burst_through_and_lowers_the_noise) {
+  // A noise 60 dB down, a burst at -6 dBFS from 0.5 to 1 s.
+  std::vector<float> signal = square(gainOf(-60), 96000);
+  const std::vector<float> burst = square(0.5, 24000);
+  std::copy(burst.begin(), burst.end(), signal.begin() + 24000);
+  for (double range : {12.0, 40.0, 80.0}) {
+    Instance node(AUD_DSP_EFFECTS_GATE_TYPE_ID);
+    node.set("range", static_cast<float>(range));
+    const Channels out = node.renderSignal(signal);
+    const auto change = [&](size_t i) {
+      return toDecibels(std::fabs(out[0][i])) - toDecibels(std::fabs(signal[i]));
+    };
+    AUD_CHECK_NEAR(change(20000), -range, 0.01);
+    AUD_CHECK_NEAR(change(90000), -range, 0.01);
+    // The burst itself is the input, once the attack of 1 ms is over.
+    AUD_CHECK(change(24000 + 24) < -0.4 * range);
+    for (size_t i = 24000 + 50; i < 48000; ++i) AUD_CHECK(out[0][i] == signal[i]);
+  }
+}
+
+AUD_TEST(gate_holds_and_closes_in_its_time) {
+  std::vector<float> signal = square(gainOf(-60), 96000);
+  const std::vector<float> burst = square(0.5, 24000);
+  std::copy(burst.begin(), burst.end(), signal.begin());
+  for (double hold : {0.0, 0.05, 0.5}) {
+    Instance node(AUD_DSP_EFFECTS_GATE_TYPE_ID);
+    node.set("range", 60.0f);
+    node.set("hold", static_cast<float>(hold));
+    node.set("release", 0.2f);
+    const Channels out = node.renderSignal(signal);
+    const auto change = [&](size_t i) {
+      return toDecibels(std::fabs(out[0][i])) - toDecibels(std::fabs(signal[i]));
+    };
+    size_t closing = 24000;
+    while (out[0][closing] == signal[closing]) closing += 1;
+    AUD_CHECK_NEAR(static_cast<double>(closing), 24000 + hold * kRate, 16);
+    // The gain falls by the range in the release, in a straight line in dB.
+    AUD_CHECK_NEAR(change(closing + 4800), -30.0, 0.1);
+    AUD_CHECK(change(closing + 9500) > -59.9);
+    AUD_CHECK_NEAR(change(closing + 9616), -60.0, 0.01);
+  }
+}
+
+AUD_TEST(gate_does_not_chatter_between_its_two_levels) {
+  // 2 dB below the threshold: closed before it was louder, open after it.
+  std::vector<float> signal = square(gainOf(-42), 72000);
+  const std::vector<float> loud = square(gainOf(-39), 2400);
+  std::copy(loud.begin(), loud.end(), signal.begin() + 24000);
+  Instance node(AUD_DSP_EFFECTS_GATE_TYPE_ID);
+  node.set("hold", 0.0f);
+  const Channels out = node.renderSignal(signal);
+  AUD_CHECK(peak(out[0], 0, 24000) <= 1e-4f * peak(signal, 0, 24000) * 1.001f);
+  for (size_t i = 24100; i < signal.size(); ++i) {
+    AUD_CHECK(out[0][i] == signal[i]);
+  }
+}
+
+AUD_TEST(gate_links_both_sides) {
+  Instance node(AUD_DSP_EFFECTS_GATE_TYPE_ID);
+  const Channels in = {square(gainOf(-60), 9600), square(0.5, 9600)};
+  const Channels out = node.render(in);
+  AUD_CHECK(out[0][9000] == in[0][9000] && out[1][9000] == in[1][9000]);
+}
+
+AUD_TEST(gate_without_a_range_changes_nothing) {
+  Instance node(AUD_DSP_EFFECTS_GATE_TYPE_ID);
+  node.set("range", 0.0f);
+  const std::vector<float> quiet = chord(9600, 0.001f);
+  AUD_CHECK(largestDifference(node.renderSignal(quiet), {quiet, quiet}) == 0.0);
+}
+
+AUD_TEST(gate_reports_how_far_it_is_closed) {
+  Mailbox box;
+  Instance node(AUD_DSP_EFFECTS_GATE_TYPE_ID, kRate, 256, 2, 0, &box.api);
+  node.set("range", 30.0f);
+  node.set("interval", 0.1f);
+  node.renderSignal(square(gainOf(-60), 48000));
+  AUD_CHECK(box.reductions.size() == 10);
+  AUD_CHECK_NEAR(box.reductions.back(), 30.0, 0.01);
+  node.renderSignal(square(0.5, 48000));
+  AUD_CHECK(box.reductions.back() == 0.0f);
+}
+
+// ############################################################################
 // The messages
 
 AUD_TEST(dynamics_report_their_reduction) {
-  for (const char* id : {AUD_DSP_EFFECTS_COMPRESSOR_TYPE_ID}) {
+  for (const char* id : {AUD_DSP_EFFECTS_COMPRESSOR_TYPE_ID, AUD_DSP_EFFECTS_GATE_TYPE_ID}) {
     Mailbox box;
     Instance node(id, kRate, 256, 2, 0, &box.api);
     // By default nothing is sent.

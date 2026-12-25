@@ -53,6 +53,7 @@ inline const std::vector<std::string>& typeIds() {
       AUD_DSP_EFFECTS_UTILITY_TYPE_ID,
       AUD_DSP_EFFECTS_EQ_TYPE_ID,
       AUD_DSP_EFFECTS_COMPRESSOR_TYPE_ID,
+      AUD_DSP_EFFECTS_GATE_TYPE_ID,
   };
   return ids;
 }

@@ -632,6 +632,7 @@ const AudNodeDescriptor& tremoloDescriptor();
 const AudNodeDescriptor& utilityDescriptor();
 const AudNodeDescriptor& eqDescriptor();
 const AudNodeDescriptor& compressorDescriptor();
+const AudNodeDescriptor& gateDescriptor();
 
 }  // namespace aud_effects
 
