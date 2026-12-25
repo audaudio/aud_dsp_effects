@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.0.1 - 2026-12-25
 
 ### Changed
 
 - Upgrade the SDK, the dependencies and the DNA
+- Raise Android Gradle plugin to 9.1.1, Kotlin 2.4.20
+- Describe the Android build versions in the blog
 
 ## 1.0.0 - 2026-11-14
 
@@ -30,7 +32,6 @@
 - Upgrade the git dependencies to their published versions
 
 - Upgrade the git dependencies to their published versions
-
 
 ## 0.3.0 - 2026-10-28
 
@@ -63,7 +64,6 @@
 - Drop the lock file of the example, the package lock covers it
 
 - Keep test within the test_api that flutter_test pins
-
 
 ## 0.2.4 - 2026-10-24
 
