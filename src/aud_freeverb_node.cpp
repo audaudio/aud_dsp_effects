@@ -57,9 +57,10 @@ void AudFreeverbNode::renderFrames(const AudProcessContext&,
     const uint32_t end = std::min(frames, start + kControlFrames);
     applyParams(start);
     for (uint32_t i = start; i < end; ++i) {
-      // Both inputs are read before the outputs, which may alias them.
-      const float dryLeft = inLeft[i];
-      const float dryRight = inRight[i];
+      // Both inputs are read before the outputs, which may alias them; the
+      // combs would keep what is no number.
+      const float dryLeft = std::isfinite(inLeft[i]) ? inLeft[i] : 0.0f;
+      const float dryRight = std::isfinite(inRight[i]) ? inRight[i] : 0.0f;
       float wetLeft = 0.0f;
       float wetRight = 0.0f;
       model_.processframe(dryLeft, dryRight, wetLeft, wetRight);

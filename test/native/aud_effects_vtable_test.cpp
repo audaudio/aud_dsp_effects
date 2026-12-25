@@ -225,6 +225,31 @@ AUD_TEST(clamps_values_out_of_range_and_no_numbers) {
   }
 }
 
+AUD_TEST(recovers_after_a_sample_that_is_no_number) {
+  const std::vector<float> clean = chord(96000, 0.5f);
+  std::vector<float> noNumber = chord(9600, 0.5f);
+  std::vector<float> infinite = noNumber;
+  noNumber[1000] = std::nanf("");
+  infinite[2000] = INFINITY;
+  for (const std::string& id : typeIds()) {
+    // Each on either side, so that none hides behind the other.
+    for (const Channels& broken :
+         {Channels{noNumber, infinite}, Channels{infinite, noNumber}}) {
+      Instance node(id);
+      node.render(broken);
+      const Channels out = node.renderSignal(clean);
+      const bool finite = allFinite(out);
+      if (!finite) std::printf("  %s keeps it\n", id.c_str());
+      AUD_CHECK(finite);
+      // From the first to the last block, on every side.
+      for (const auto& channel : out) {
+        AUD_CHECK(peak(channel, 0, 9600) > 0.05f);
+        AUD_CHECK(peak(channel, 86400) > 0.05f);
+      }
+    }
+  }
+}
+
 AUD_TEST(resets_to_silence) {
   for (const std::string& id : typeIds()) {
     Instance node(id);

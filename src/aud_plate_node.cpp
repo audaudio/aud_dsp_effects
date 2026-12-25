@@ -164,9 +164,10 @@ void AudPlateNode::renderFrames(const AudProcessContext&,
   AudPlateTank& t = tank_;
   const double rate = sampleRate();
   for (uint32_t i = 0; i < frames; ++i) {
-    // Both inputs are read before the outputs, which may alias them.
-    const float dryLeft = inLeft[i];
-    const float dryRight = inRight[i];
+    // Both inputs are read before the outputs, which may alias them; the
+    // tank would keep what is no number.
+    const float dryLeft = std::isfinite(inLeft[i]) ? inLeft[i] : 0.0f;
+    const float dryRight = std::isfinite(inRight[i]) ? inRight[i] : 0.0f;
     const double preDelay = paramAt(AUD_PLATE_PARAM_PRE_DELAY, i) * rate;
     const float bandwidth = paramAt(AUD_PLATE_PARAM_BANDWIDTH, i);
     const float decay = paramAt(AUD_PLATE_PARAM_DECAY, i);

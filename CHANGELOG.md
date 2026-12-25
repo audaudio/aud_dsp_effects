@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 - 2026-12-25
+
+### Changed
+
+- Keep what is no number out of the reverbs and delays
+- Describe how reverbs and delays treat what is no number
+
 ## 1.1.0 - 2026-12-25
 
 ### Added

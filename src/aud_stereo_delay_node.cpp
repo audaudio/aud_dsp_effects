@@ -67,9 +67,10 @@ void AudDelayNode::renderFrames(const AudProcessContext& context,
     pingPongOn_ = pingPong;
   }
   for (uint32_t i = 0; i < frames; ++i) {
-    // Both inputs are read before the outputs, which may alias them.
-    const float dryLeft = inLeft[i];
-    const float dryRight = inRight[i];
+    // Both inputs are read before the outputs, which may alias them; the
+    // feedback would keep what is no number.
+    const float dryLeft = std::isfinite(inLeft[i]) ? inLeft[i] : 0.0f;
+    const float dryRight = std::isfinite(inRight[i]) ? inRight[i] : 0.0f;
     delay_->setDelaySamples(glide_.next(delayAt(i)));
     delay_->setFeedback(paramAt(feedback_, i));
     delay_->setDryWetMix(paramAt(mix_, i));
