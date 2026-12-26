@@ -8,17 +8,20 @@ import 'dart:async';
 
 import 'package:aud_audio/aud_audio.dart';
 import 'package:aud_dsp_effects/aud_dsp_effects.dart';
+import 'package:file_selector/file_selector.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'eq_curve.dart';
+import 'level_meter.dart';
 import 'param_slider.dart';
 import 'strip_chain.dart';
+import 'strip_source.dart';
 
 // #############################################################################
-/// The strip of the example: the chord through utility, equalizer, gate,
-/// compressor, saturation and chorus on [engine], with the curve of the equalizer,
-/// the reductions the gate and the compressor report and a control for every
-/// parameter.
+/// The strip of the example: the chord, an audio file or the microphone through
+/// utility, equalizer, gate, compressor, saturation and chorus on [engine], with
+/// a meter at the output, the curve of the equalizer, the reductions the gate
+/// and the compressor report and a control for every parameter.
 class StripPage extends StatefulWidget {
   /// Creates the page on [engine], which registers `aud_dsp_effects`.
   const StripPage({super.key, required this.engine});
@@ -33,8 +36,11 @@ class StripPage extends StatefulWidget {
 // #############################################################################
 /// The state of [StripPage]; public for tests.
 class StripPageState extends State<StripPage> {
-  /// The chord and the strip.
+  /// The sources and the strip.
   late final StripChain chain;
+
+  /// What went wrong last, null when nothing did.
+  String? error;
 
   /// The band whose controls the page shows.
   int band = 1;
@@ -62,9 +68,35 @@ class StripPageState extends State<StripPage> {
   void dispose() {
     unawaited(_messages.cancel());
     unawaited(_states.cancel());
-    if (!widget.engine.graph.isDisposed) chain.dispose();
+    final engine = widget.engine;
+    if (!engine.graph.isDisposed) {
+      chain.dispose();
+      if (engine.isInputOpen) unawaited(_closeInput(engine));
+    }
     super.dispose();
   }
+
+  // ...........................................................................
+  /// Chooses [source], which is silent until the switch is on: the input is
+  /// open while the microphone is chosen, and a file is asked for when there is
+  /// none.
+  Future<void> select(StripSource source) => _try(() async {
+    chain.sources.select(source);
+    final engine = widget.engine;
+    if (source != StripSource.microphone) {
+      await engine.closeInput();
+    } else if (!engine.isInputOpen) {
+      await engine.session.requestPermission();
+      await engine.openInput();
+    }
+    if (source == StripSource.file && chain.sources.fileName == null) {
+      await _chooseFile();
+    }
+  });
+
+  /// Loads the audio file at [path].
+  Future<void> loadFile(String path) =>
+      _try(() => chain.sources.loadFile(path));
 
   // ...........................................................................
   @override
@@ -84,12 +116,20 @@ class StripPageState extends State<StripPage> {
             onPressed: isRunning ? engine.stop : engine.start,
             child: Text(isRunning ? 'Stop' : 'Start'),
           ),
-          SwitchListTile(
-            key: const Key('chord'),
-            contentPadding: EdgeInsets.zero,
-            title: const Text('Chord'),
-            value: chain.gate,
-            onChanged: (on) => setState(() => chain.setGate(on)),
+          const SizedBox(height: 16),
+          ..._source(),
+          const Divider(),
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              'Output, behind the limiter',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+          LevelMeter(
+            key: const Key('meter'),
+            graph: engine.graph,
+            tap: chain.tap,
           ),
           for (final node in StripChain.nodes) ...[
             const Divider(),
@@ -121,6 +161,102 @@ class StripPageState extends State<StripPage> {
 
   // The largest reduction the bar shows in dB.
   static const double _maxReduction = 24;
+
+  // The files the sampler reads.
+  static const List<XTypeGroup> _audioFiles = [
+    XTypeGroup(
+      label: 'Audio',
+      extensions: ['wav', 'aif', 'aiff', 'flac', 'ogg', 'mp3'],
+      mimeTypes: ['audio/*'],
+      uniformTypeIdentifiers: ['public.audio'],
+    ),
+  ];
+
+  // Whether a source is being chosen or a file is loading.
+  bool _busy = false;
+
+  // Closes the input behind the page; the app may go with it.
+  static Future<void> _closeInput(AudEngine engine) async {
+    try {
+      await engine.closeInput();
+    } on StateError {
+      // The engine was disposed meanwhile, and the input with it.
+    }
+  }
+
+  // Runs [action] and shows what it throws.
+  Future<void> _try(Future<void> Function() action) async {
+    setState(() {
+      _busy = true;
+      error = null;
+    });
+    try {
+      await action();
+    } on Object catch (e) {
+      error = '$e';
+    }
+    if (mounted) setState(() => _busy = false);
+  }
+
+  Future<void> _chooseFile() async {
+    final file = await openFile(acceptedTypeGroups: _audioFiles);
+    if (file != null) await chain.sources.loadFile(file.path);
+  }
+
+  // The choice of the source and the switch that lets it sound.
+  List<Widget> _source() {
+    final sources = chain.sources;
+    final source = sources.source;
+    final isReady = switch (source) {
+      StripSource.chord => true,
+      StripSource.file => sources.fileName != null,
+      StripSource.microphone => widget.engine.isInputOpen,
+    };
+    return [
+      SegmentedButton<StripSource>(
+        key: const Key('source'),
+        segments: [
+          for (final source in StripSource.values)
+            ButtonSegment(
+              value: source,
+              label: Text(source.label),
+              enabled: source != StripSource.microphone || sources.hasInput,
+            ),
+        ],
+        selected: {source},
+        onSelectionChanged: _busy
+            ? null
+            : (selection) => unawaited(select(selection.single)),
+      ),
+      if (source == StripSource.file) ...[
+        const SizedBox(height: 8),
+        OutlinedButton(
+          key: const Key('choose-file'),
+          onPressed: _busy ? null : () => unawaited(_try(_chooseFile)),
+          child: Text(sources.fileName ?? 'Choose a file'),
+        ),
+      ],
+      if (source == StripSource.microphone) ...[
+        const SizedBox(height: 8),
+        const Text('Use headphones: the output plays what the input hears.'),
+      ],
+      if (error case final error?)
+        Text(
+          error,
+          key: const Key('error'),
+          style: TextStyle(color: Theme.of(context).colorScheme.error),
+        ),
+      SwitchListTile(
+        key: const Key('source-on'),
+        contentPadding: EdgeInsets.zero,
+        title: Text('${source.label} on'),
+        value: sources.isOn,
+        onChanged: _busy || !isReady
+            ? null
+            : (on) => setState(() => sources.setOn(on)),
+      ),
+    ];
+  }
 
   List<Widget> _equalizer() => [
     EqCurve(

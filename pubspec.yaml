@@ -28,14 +28,19 @@ dependencies:
   record_use: ^1.1.1
 
 dev_dependencies:
-  # The example runs the effects on the engine of aud_audio. Declared here
-  # too, so that tools that read only this manifest see the dependency of
-  # the example.
+  # The example runs the effects on the engine of aud_audio and plays an audio
+  # file with the sampler. Declared here too, so that tools that read only
+  # this manifest see the dependencies of the example.
   aud_audio:
     git:
       url: git@github.com:audaudio/aud_audio.git
       tag_pattern: "{{version}}"
-    version: ^1.0.1
+    version: ^1.2.0
+  aud_dsp_sampler:
+    git:
+      url: git@github.com:audaudio/aud_dsp_sampler.git
+      tag_pattern: "{{version}}"
+    version: ^1.1.0
   aud_audio_graph:
     git:
       url: git@github.com:audaudio/aud_audio_graph.git

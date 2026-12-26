@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Play a file or the microphone through the example strip
+
+Choose the chord, an audio file or the microphone as the source of the strip
+Show the levels behind the limiter with a held peak
+
 ## 1.1.1 - 2026-12-25
 
 ### Changed
@@ -57,6 +66,7 @@
 
 - Upgrade the git dependencies to their published versions
 
+
 ## 0.3.0 - 2026-10-28
 
 ### Changed
@@ -88,6 +98,7 @@
 - Drop the lock file of the example, the package lock covers it
 
 - Keep test within the test_api that flutter_test pins
+
 
 ## 0.2.4 - 2026-10-24
 
