@@ -87,8 +87,12 @@ class StripPageState extends State<StripPage> {
       await engine.closeInput();
     } else if (!engine.isInputOpen) {
       await engine.session.requestPermission();
+      if (!mounted) return;
       await engine.openInput();
+      // The page may have gone while the input opened.
+      if (!mounted) return _closeInput(engine);
     }
+    if (!mounted) return;
     if (source == StripSource.file && chain.sources.fileName == null) {
       await _chooseFile();
     }

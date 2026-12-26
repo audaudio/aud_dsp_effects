@@ -154,6 +154,14 @@ void main() {
     await tap(find.text('Master'));
     expect(engine.isInputOpen, isFalse);
     await tap(find.text('Strip'));
+    // So is one that was still opening when the page went.
+    await tester.tap(find.text('Microphone'));
+    expect(engine.isInputOpen, isFalse);
+    await tester.tap(find.text('Master'));
+    await run(const Duration(seconds: 2));
+    expect(find.byType(StripPage), findsNothing);
+    expect(engine.isInputOpen, isFalse);
+    await tap(find.text('Strip'));
     await tap(find.text('Microphone'));
     expect(engine.isInputOpen, isTrue);
     await tester.pumpWidget(const SizedBox());
