@@ -8,6 +8,7 @@ import 'package:aud_audio/aud_audio.dart';
 import 'package:aud_dsp_effects/aud_dsp_effects.dart';
 
 import 'effects_chain.dart';
+import 'strip_source.dart';
 
 // #############################################################################
 /// One node of a [StripChain]: its type, its name on the page and its
@@ -19,29 +20,13 @@ typedef StripNode = ({
 });
 
 // #############################################################################
-/// The chord of the example through the effects of a channel strip on a
-/// graph: utility, equalizer, gate, compressor, saturation and chorus,
-/// then the limiter before the output.
+/// A source through the effects of a channel strip on a graph: utility,
+/// equalizer, gate, compressor, saturation and chorus, then the limiter and
+/// the tap of a meter before the output.
 class StripChain {
-  /// Creates the chord and the strip on [graph], whose packages have to be
+  /// Creates the sources and the strip on [graph], whose packages have to be
   /// registered.
-  StripChain({required this.graph}) {
-    for (final note in EffectsChain.notes) {
-      final oscillator = graph.createNode(AUD_GRAPH_OSCILLATOR_TYPE_ID);
-      graph
-        ..setParam(
-          oscillator,
-          AUD_OSCILLATOR_PARAM_WAVEFORM,
-          EffectsChain.sawWaveform,
-        )
-        ..setParam(
-          oscillator,
-          AUD_OSCILLATOR_PARAM_FREQUENCY,
-          EffectsChain.frequency(note),
-        )
-        ..setParam(oscillator, AUD_OSCILLATOR_PARAM_AMPLITUDE, 0);
-      _oscillators.add(oscillator);
-    }
+  StripChain({required this.graph}) : sources = StripSources(graph) {
     for (final node in nodes) {
       final created = graph.createNode(node.typeId);
       _nodes[node.typeId] = created;
@@ -56,11 +41,9 @@ class StripChain {
       setParam(typeId, AudCompressor.interval, 1 / 30);
     }
     _limiter = graph.createNode(AudLimiter.typeId);
+    tap = graph.createNode(AudTap.typeId);
     graph.transaction((tx) {
-      final strip = [..._nodes.values, _limiter, graph.io];
-      for (final oscillator in _oscillators) {
-        tx.connect(oscillator, strip.first);
-      }
+      final strip = [sources.output, ..._nodes.values, _limiter, tap, graph.io];
       for (var i = 1; i < strip.length; i++) {
         tx.connect(strip[i - 1], strip[i]);
       }
@@ -112,8 +95,11 @@ class StripChain {
   /// The graph.
   final AudGraph graph;
 
-  /// Whether the chord sounds.
-  bool get gate => _gate;
+  /// What plays through the strip.
+  final StripSources sources;
+
+  /// The tap behind the limiter, whose levels a meter shows.
+  late final AudNode tap;
 
   /// The bands of the equalizer as its parameters stand.
   List<AudEqBand> get bands => [
@@ -140,19 +126,6 @@ class StripChain {
       .firstOrNull
       ?.key;
 
-  /// Opens the chord ([on]) or closes it, ramped.
-  void setGate(bool on) {
-    _gate = on;
-    for (final oscillator in _oscillators) {
-      graph.setParam(
-        oscillator,
-        AUD_OSCILLATOR_PARAM_AMPLITUDE,
-        on ? EffectsChain.voiceAmplitude : 0,
-        rampFrames: EffectsChain.rampFrames,
-      );
-    }
-  }
-
   /// Sets a parameter of the node type [typeId]: a ramped one over a short
   /// ramp, a switch at once - the node fades by itself.
   void setParam(String typeId, String param, double value) {
@@ -169,20 +142,21 @@ class StripChain {
     );
   }
 
-  /// Removes the nodes of the strip from the graph.
-  void dispose() => graph.transaction((tx) {
-    for (final node in [..._oscillators, ..._nodes.values, _limiter]) {
-      tx.remove(node);
-    }
-  });
+  /// Removes the sources and the nodes of the strip from the graph.
+  void dispose() {
+    graph.transaction((tx) {
+      for (final node in [..._nodes.values, _limiter, tap]) {
+        tx.remove(node);
+      }
+    });
+    sources.dispose();
+  }
 
   // ######################
   // Private
   // ######################
 
-  final List<AudNode> _oscillators = [];
   final Map<String, AudNode> _nodes = {};
   final Map<String, Map<String, double>> _values = {};
   late final AudNode _limiter;
-  bool _gate = false;
 }

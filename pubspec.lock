@@ -36,21 +36,19 @@ packages:
   aud_audio:
     dependency: "direct dev"
     description:
-      path: "."
-      resolved-ref: abfc97d254b866680665095c7ed858d92dcfe139
-      tag-pattern: "{{version}}"
-      url: "git@github.com:audaudio/aud_audio.git"
-    source: git
-    version: "1.0.1"
+      path: "../aud_audio"
+      relative: true
+    source: path
+    version: "1.2.0"
   aud_audio_core:
     dependency: "direct main"
     description:
       path: "."
-      resolved-ref: "8e53220c5f68e2e5d5b016da0f5e8c2ba51dddb9"
+      resolved-ref: d492b538659a9f2a662f6515fdd71f2c78388e8e
       tag-pattern: "{{version}}"
       url: "git@github.com:audaudio/aud_audio_core.git"
     source: git
-    version: "1.0.1"
+    version: "1.1.0"
   aud_audio_graph:
     dependency: "direct dev"
     description:
@@ -64,11 +62,11 @@ packages:
     dependency: transitive
     description:
       path: "."
-      resolved-ref: bc1c7751e26d168a1fb54986536d03f64adb643c
+      resolved-ref: "4b4a712c05aa19b4aa1fef5bb386c0b1ac92b6bb"
       tag-pattern: "{{version}}"
       url: "git@github.com:audaudio/aud_audio_io.git"
     source: git
-    version: "1.0.1"
+    version: "1.3.0"
   aud_audio_web:
     dependency: transitive
     description:
@@ -78,6 +76,15 @@ packages:
       url: "git@github.com:audaudio/aud_audio_web.git"
     source: git
     version: "1.0.0"
+  aud_dsp_sampler:
+    dependency: "direct dev"
+    description:
+      path: "."
+      resolved-ref: "5257b0bbe9f94781f3e86727ab2586bd74988e5f"
+      tag-pattern: "{{version}}"
+      url: "git@github.com:audaudio/aud_dsp_sampler.git"
+    source: git
+    version: "1.1.0"
   aud_midi_standard:
     dependency: transitive
     description:
@@ -158,6 +165,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.16.2"
+  cross_file:
+    dependency: transitive
+    description:
+      name: cross_file
+      sha256: f141ea4f277af142a0356955707f6556f37b03947d39d55585981a06ca437bd6
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.3.5+5"
   crypto:
     dependency: transitive
     description:
@@ -302,6 +317,70 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "7.0.1"
+  file_selector:
+    dependency: transitive
+    description:
+      name: file_selector
+      sha256: bd15e43e9268db636b53eeaca9f56324d1622af30e5c34d6e267649758c84d9a
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.1.0"
+  file_selector_android:
+    dependency: transitive
+    description:
+      name: file_selector_android
+      sha256: "944cc90a64dff8198abf280d96efb79ef1ebc634a4f8b7f23ed6e3b1c26faded"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.5.2+13"
+  file_selector_ios:
+    dependency: transitive
+    description:
+      name: file_selector_ios
+      sha256: "5b42ec0ef7626124b4624ea244341e9df780406793c204e89fa68a2e71af115c"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.5.3+7"
+  file_selector_linux:
+    dependency: transitive
+    description:
+      name: file_selector_linux
+      sha256: da76400e7872ce7637ffdce12749ec24169c25f6195c28372208e65a24bcd2ab
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.9.4+1"
+  file_selector_macos:
+    dependency: transitive
+    description:
+      name: file_selector_macos
+      sha256: d785431f1910aac8a50e5c492cae912320158030a88703c67b9ef7f1f96fd7ba
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.9.5+2"
+  file_selector_platform_interface:
+    dependency: transitive
+    description:
+      name: file_selector_platform_interface
+      sha256: "35e0bd61ebcdb91a3505813b055b09b79dfdc7d0aee9c09a7ba59ae4bb13dc85"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.7.0"
+  file_selector_web:
+    dependency: transitive
+    description:
+      name: file_selector_web
+      sha256: "73181fbc5257776d8ecaa6a94ab3c8e920ad143b9132a6d984a9271dfc6928d3"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.9.5"
+  file_selector_windows:
+    dependency: transitive
+    description:
+      name: file_selector_windows
+      sha256: fbefc5fb92c6d3cbe8d284a2cd971b593bb07d2cd6da8557b81a862250b4acec
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.9.3+6"
   flutter:
     dependency: transitive
     description: flutter
@@ -326,6 +405,11 @@ packages:
     source: sdk
     version: "0.0.0"
   flutter_test:
+    dependency: transitive
+    description: flutter
+    source: sdk
+    version: "0.0.0"
+  flutter_web_plugins:
     dependency: transitive
     description: flutter
     source: sdk
@@ -359,6 +443,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.0"
+  http:
+    dependency: transitive
+    description:
+      name: http
+      sha256: "79f17b885a65319586e991fd2a5adaf1cb5d42e2a5c284ed9eb214fb7fa0346c"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.7.0"
   http_multi_server:
     dependency: transitive
     description:

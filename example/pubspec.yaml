@@ -21,7 +21,21 @@ dependencies:
     git:
       url: git@github.com:audaudio/aud_audio.git
       tag_pattern: "{{version}}"
-    version: ^1.0.1
+    version: ^1.2.0
+  # The meter of the strip.
+  aud_audio_graph:
+    git:
+      url: git@github.com:audaudio/aud_audio_graph.git
+      tag_pattern: "{{version}}"
+    version: ^1.2.0
+  # Plays the audio file of the strip.
+  aud_dsp_sampler:
+    git:
+      url: git@github.com:audaudio/aud_dsp_sampler.git
+      tag_pattern: "{{version}}"
+    version: ^1.1.0
+  aud_midi_standard: ^1.0.0
+  file_selector: ^1.1.0
   material_ui: ^1.11.1
 dev_dependencies:
   flutter_lints: ^6.0.0

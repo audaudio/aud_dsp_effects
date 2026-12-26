@@ -186,16 +186,19 @@ Oktaven - durch das Stereo-Delay, die Platte oder Freeverb und den
 Limiter auf der Engine von `aud_audio`, auf iOS und Android: ein Regler
 je Parameter, ein Drive in den Limiter bis +24 dB, die Renderzeit, die
 Xruns, die Ausgangsspitze und die Latenz des Limiters, und ein Bericht zum
-Kopieren. Eine zweite Seite spielt den Akkord durch die Effekte eines
-Kanalzugs und zeichnet die Kurve des Equalizers und die Absenkungen von
-Gate und Kompressor.
+Kopieren. Eine zweite Seite spielt den Akkord, eine Audiodatei oder das
+Mikrofon durch die Effekte eines Kanalzugs und zeichnet die Kurve des
+Equalizers, die Absenkungen von Gate und Kompressor und eine Pegelanzeige
+hinter dem Limiter.
 
 ```bash
 cd example
 flutter run -d <device>
 flutter test integration_test/effects_test.dart -d <device> \
   --dart-define=AUD_MEASURE_SECONDS=10
-# The same on an iPhone over Wi-Fi
+# The sources and the meter of the strip on the null device, silent
+flutter test integration_test/strip_test.dart -d <device>
+# The numbers on an iPhone over Wi-Fi
 flutter drive --driver=test_driver/integration_test.dart \
   --target=integration_test/effects_test.dart -d <device> --publish-port \
   --dart-define=AUD_MEASURE_SECONDS=10
