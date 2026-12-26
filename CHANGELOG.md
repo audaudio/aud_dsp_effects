@@ -5,9 +5,9 @@
 ### Changed
 
 - Play a file or the microphone through the example strip
-
-Choose the chord, an audio file or the microphone as the source of the strip
-Show the levels behind the limiter with a held peak
+- Choose the chord, an audio file or the microphone as the source of the strip
+- Show the levels behind the limiter with a held peak
+- Describe the sources and the meter of the example
 
 ## 1.1.1 - 2026-12-25
 
