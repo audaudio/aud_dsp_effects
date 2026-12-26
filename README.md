@@ -184,15 +184,18 @@ the stereo delay, the plate or Freeverb and the limiter on the engine of
 `aud_audio`, on iOS and Android: a slider for every parameter, a drive
 into the limiter up to +24 dB, the render time, the xruns, the output
 peak and the latency of the limiter, and a report to copy. A second page
-plays the chord through the effects of a channel strip and draws the curve
-of the equalizer and the reductions of the gate and the compressor.
+plays the chord, an audio file or the microphone through the effects of a
+channel strip and draws the curve of the equalizer, the reductions of the gate
+and the compressor and a meter behind the limiter.
 
 ```bash
 cd example
 flutter run -d <device>
 flutter test integration_test/effects_test.dart -d <device> \
   --dart-define=AUD_MEASURE_SECONDS=10
-# The same on an iPhone over Wi-Fi
+# The sources and the meter of the strip on the null device, silent
+flutter test integration_test/strip_test.dart -d <device>
+# The numbers on an iPhone over Wi-Fi
 flutter drive --driver=test_driver/integration_test.dart \
   --target=integration_test/effects_test.dart -d <device> --publish-port \
   --dart-define=AUD_MEASURE_SECONDS=10

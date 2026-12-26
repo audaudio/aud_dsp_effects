@@ -26,7 +26,8 @@
     "uses": {
       "aud_audio_core": "package dependency: C ABI 0.4 header, AudNodeBase, AudParamDescriptor",
       "aud_audio_graph": "dev dependency: engine of the native, golden and Dart tests",
-      "aud_audio": "example/ dependency: AudEngine plays the chord through delay -> plate -> limiter and through a channel strip"
+      "aud_audio": "example/ dependency: AudEngine plays the chord through delay -> plate -> limiter, and the chord, a file or the input through a channel strip",
+      "aud_dsp_sampler": "example/ dependency: plays the audio file of the channel strip"
     },
 
     // "<repo-b>": "why / API"
