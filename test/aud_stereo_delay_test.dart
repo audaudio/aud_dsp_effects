@@ -15,9 +15,8 @@ import 'package:test/test.dart';
 
 void main() {
   // The node between the stereo input and the output of a graph at 48 kHz,
-  // with [params] set; renders an impulse on both inputs and returns the
-  // output channels.
-  List<Float32List> echoes(Map<String, double> params, {int frames = 24000}) {
+  // with [params] set; disposed at the end of the test.
+  (AudGraphFfi, AudNode) stereoDelay(Map<String, double> params) {
     final graph = AudGraphFfi(
       listen: false,
       maxFrames: 128,
@@ -32,6 +31,13 @@ void main() {
       tx.connect(node, graph.io);
     });
     graph.start();
+    return (graph, node);
+  }
+
+  // Renders an impulse on both inputs of the node with [params] and returns
+  // the output channels.
+  List<Float32List> echoes(Map<String, double> params, {int frames = 24000}) {
+    final (graph, _) = stereoDelay(params);
     final input = Float32List(frames)..[0] = 1;
     return AudOfflineRenderer(graph).render(
       frames: frames,
@@ -154,20 +160,7 @@ void main() {
       });
 
       test('changes without a step while the delay plays', () {
-        final graph = AudGraphFfi(
-          listen: false,
-          maxFrames: 128,
-          inputChannels: const [2],
-        );
-        addTearDown(graph.dispose);
-        AudDspEffects.registerWith(graph.hostApi);
-        final node = graph.createNode(AudStereoDelay.typeId);
-        pingPong.forEach((id, value) => graph.setParam(node, id, value));
-        graph.transaction((tx) {
-          tx.connect(graph.io, node);
-          tx.connect(node, graph.io);
-        });
-        graph.start();
+        final (graph, node) = stereoDelay(pingPong);
         final renderer = AudOfflineRenderer(graph);
         // Both sides hear a sine of 100 Hz, one upside down: the echo of the
         // right side comes 0.125 s after the one of the left side. A quarter
