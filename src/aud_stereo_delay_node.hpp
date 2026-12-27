@@ -11,7 +11,8 @@
 // frame by frame: the delay glides towards the time of each frame with a
 // time constant of 50 ms, so that a jump of the time moves the read
 // position like a tape instead of clicking; the feedback and the mix follow
-// their ramps per frame. The tempo delay derives from it.
+// their ramps per frame. The width of the ping-pong glides too, so that a
+// jump of it does not click. The tempo delay derives from it.
 
 #ifndef AUD_STEREO_DELAY_NODE_HPP
 #define AUD_STEREO_DELAY_NODE_HPP
@@ -37,6 +38,8 @@ constexpr AudParamDescriptor kStereoDelayParams[AUD_STEREO_DELAY_NUM_PARAMS] =
          kRamped, 0, 0},
         {sizeof(AudParamDescriptor), "ping_pong", "Ping-pong", "", 0.0f, 1.0f,
          0.0f, kBoolean, 0, 0},
+        {sizeof(AudParamDescriptor), "width", "Width", "", 0.0f, 1.0f, 1.0f,
+         kRamped, 0, 0},
         kBypassParam,
 };
 
@@ -45,6 +48,9 @@ constexpr double kMinDelaySeconds = 0.001;
 
 // The time constant of the glide of the delay time in seconds.
 constexpr double kDelayGlideSeconds = 0.05;
+
+// The time constant of each of the two glides of the width in seconds.
+constexpr double kWidthGlideSeconds = 0.01;
 
 // The delay time of a sub-range in seconds: a ramp of a parameter or a
 // constant.
@@ -61,15 +67,15 @@ struct AudDelayTime {
 };
 
 // A node on the vendored StereoDelay: the stereo delay and the tempo delay.
-// The parameters at `feedback`, `mix` and `pingPong` are the delay's; the
-// time comes from timeOf().
+// The parameters at `feedback`, `mix`, `pingPong` and `width` are the
+// delay's; the time comes from timeOf().
 class AudDelayNode : public AudEffectNode {
  public:
   // Creates a node with `params` at their defaults and a buffer for
   // `maxSeconds`.
   AudDelayNode(const AudParamDescriptor* params, uint32_t numParams,
                uint32_t feedback, uint32_t mix, uint32_t pingPong,
-               double maxSeconds);
+               uint32_t width, double maxSeconds);
 
  protected:
   int32_t allocate(const AudPrepareInfo& info, uint32_t inputs,
@@ -94,9 +100,14 @@ class AudDelayNode : public AudEffectNode {
   uint32_t feedback_;
   uint32_t mix_;
   uint32_t pingPong_;
+  uint32_t width_;
   double maxSeconds_;
   std::unique_ptr<DunneCore::StereoDelay> delay_;
   AudSmoother glide_;  // the delay in frames
+  // The width: the second glide follows the first, so that a jump of the
+  // parameter starts and ends without a corner in the gain of an echo.
+  AudSmoother widthLead_;
+  AudSmoother widthGlide_;
   bool snap_ = true;   // the next frame takes its delay without a glide
   bool pingPongOn_ = false;
 };

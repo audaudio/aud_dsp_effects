@@ -40,7 +40,7 @@ dependencies:
     git:
       url: git@github.com:audaudio/aud_dsp_effects.git
       tag_pattern: "{{version}}"
-    version: ^1.1.0
+    version: ^1.2.0
 ```
 
 Eine App hängt von `aud_audio` und den DSP-Paketen ab, die sie nutzt, und
@@ -83,6 +83,7 @@ void main() {
   graph.setParam(delay, AudStereoDelay.feedback, 0.15);
   graph.setParam(delay, AudStereoDelay.mix, 0.06);
   graph.setParam(delay, AudStereoDelay.pingPong, 1);
+  graph.setParam(delay, AudStereoDelay.width, 0.7);
   graph.setParam(plate, AudPlateReverb.mix, 0.15);
   graph.transaction(
     (tx) => tx
@@ -218,8 +219,9 @@ bestätigt.
 
 - Oszillatoren und weitere Modulation aus der Beschreibung sind in
   `aud_audio_pm` geplant
-- Ein Graph-Dokument mit einem Parameter der Version 1.1.0, etwa `bypass`,
-  lädt nicht mit einer älteren Version des Pakets
+- Ein Graph-Dokument mit einem Parameter einer späteren Version, etwa
+  `bypass` aus 1.1.0 oder `width` der Delays aus 1.2.0, lädt nicht mit einer
+  älteren Version des Pakets
 - Gate und Kompressor haben kein Look-ahead: Eine schnelle Spitze kommt
   durch, während der Attack beginnt
 - Die Sättigung verzögert das Signal für ihre Filter um 30 Frames und
@@ -268,8 +270,8 @@ Rückkopplung.
 | --- | --- | --- | --- |
 | `aud.effects.freeverb` | `room_size` (0..1, 0.5), `damping` (0..1, 0.5), `width` (0..1, 1), `mix` (0..1, 0.25) | 0; bis der längste Kamm um 60 dB abgeklungen ist, höchstens 30 s | Freeverb von Jezar at Dreampoint, Public Domain; Tunings von 44,1 kHz skaliert |
 | `aud.effects.plate` | `pre_delay` (s, 0..0.25, 0.02), `bandwidth` (0..1, 0.9995), `decay` (0..0.99, 0.5), `damping` (0..1, 0.0005), `mix` (0..1, 0.25) | 0; bis der Tank um 60 dB abgeklungen ist, höchstens 30 s | Eigener Code nach J. Dattorro, "Effect Design, Part 1", JAES 45(9), 1997; Verzögerungen von 29761 Hz skaliert |
-| `aud.effects.stereo_delay` | `time` (s, 0.001..2, 0.4), `feedback` (0..1, 0.3), `mix` (0..1, 0.25), `ping_pong` (0/1, 0) | 0; bis die Echos um 60 dB abgeklungen sind, endlos ab Feedback 0.999 | StereoDelay von DunneAudioKit, MIT, Copyright (c) 2021 AudioKit; Mix nicht mehr vertauscht |
-| `aud.effects.tempo_delay` | `division` (0..15, 8 = 1/8D), `feedback` (0..1, 0.3), `mix` (0..1, 0.25), `ping_pong` (0/1, 0) | 0; wie beim Stereo-Delay | Die Leitungen des Stereo-Delays; Zeit = Schläge(division) · 60 / Tempo des Transports (120 BPM ohne), bis 4 s; längere Teilungen spielen 4 s und verlassen den Schlag |
+| `aud.effects.stereo_delay` | `time` (s, 0.001..2, 0.4), `feedback` (0..1, 0.3), `mix` (0..1, 0.25), `ping_pong` (0/1, 0), `width` (0..1, 1) | 0; bis die Echos um 60 dB abgeklungen sind, endlos ab Feedback 0.999 | StereoDelay von DunneAudioKit, MIT, Copyright (c) 2021 AudioKit; Mix nicht mehr vertauscht |
+| `aud.effects.tempo_delay` | `division` (0..15, 8 = 1/8D), `feedback` (0..1, 0.3), `mix` (0..1, 0.25), `ping_pong` (0/1, 0), `width` (0..1, 1) | 0; wie beim Stereo-Delay | Die Leitungen des Stereo-Delays; Zeit = Schläge(division) · 60 / Tempo des Transports (120 BPM ohne), bis 4 s; längere Teilungen spielen 4 s und verlassen den Schlag |
 | `aud.effects.limiter` | `ceiling` (dBFS, -24..0, -1), `release` (s, 0.001..2, 0.1), `gain` (dB, -24..24, 0) | 1,5 ms (72 Frames bei 48 kHz) für beides | Eigener Code nach Giannoulis, Massberg, Reiss, JAES 60(6), 2012, und Zölzer, DAFX Kap. 4 |
 | `aud.effects.tremolo` | `rate` (Hz, 0.1..20, 5), `depth` (0..1, 0.5) | 0; 0 | Eigener Code |
 | `aud.effects.utility` | `gain` (dB, -24..24, 0), `invert_left`, `invert_right` (0/1, 0), `width` (0..2, 1), `low_cut_on` (0/1, 0), `low_cut` (Hz, 20..20000, 80), `low_cut_slope` (0 = 12 dB, 1 = 24 dB, 0), `high_cut_on` (0/1, 0), `high_cut` (Hz, 20..20000, 18000), `high_cut_slope` (wie beim Low Cut) | 0; bis die Filter ausgeklungen sind | Eigener Code; Filter nach Simper und Bristow-Johnson |
@@ -313,6 +315,14 @@ wie ein Band, statt zu knacken. Das Tempo-Delay liest das Tempo des
 Segments am Anfang jedes Blocks; seine Teilungen sind nach Länge sortiert:
 1/32, 1/16T, 1/32D, 1/16, 1/8T, 1/16D, 1/8, 1/4T, 1/8D, 1/4, 1/2T, 1/4D,
 1/2, 1/1T, 1/2D, 1/1.
+
+Im Ping-Pong springen die Echos beider Delays zwischen den Seiten hin und
+her, und `width` sagt, wie weit: bei 1 ganz nach außen, bei 0 bleiben sie in
+der Mitte, auf jeder Seite halb so laut. Dazwischen wandern sie entlang einer
+Geraden, die Summe beider Seiten ändert sich also nie. Die Breite wirkt hinter
+den Verzögerungsleitungen: Das trockene Signal, die Zeiten und das Feedback
+bleiben, wie sie sind, und bei 1 weicht kein Sample von einem Delay ohne sie
+ab. Ein Sprung gleitet in etwa 50 ms. Ohne Ping-Pong tut die Breite nichts.
 
 Der Limiter verstärkt den Eingang, bestimmt je Frame die Verstärkung, die
 unter der Obergrenze bleibt - über alle Kanäle gekoppelt -, hält ihr

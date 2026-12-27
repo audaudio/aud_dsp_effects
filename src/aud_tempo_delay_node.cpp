@@ -24,7 +24,8 @@ AudTempoDelayNode::AudTempoDelayNode(const AudNodeDescriptor*,
                                      const AudHostApi*)
     : AudDelayNode(kTempoDelayParams, AUD_TEMPO_DELAY_NUM_PARAMS,
                    AUD_TEMPO_DELAY_PARAM_FEEDBACK, AUD_TEMPO_DELAY_PARAM_MIX,
-                   AUD_TEMPO_DELAY_PARAM_PING_PONG, kMaxSeconds) {}
+                   AUD_TEMPO_DELAY_PARAM_PING_PONG, AUD_TEMPO_DELAY_PARAM_WIDTH,
+                   kMaxSeconds) {}
 
 double AudTempoDelayNode::secondsAt(double tempo) const {
   int division = stepOf(AUD_TEMPO_DELAY_PARAM_DIVISION);

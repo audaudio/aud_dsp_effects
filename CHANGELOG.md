@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 - 2026-12-27
+
+### Added
+
+- Add a width to the ping-pong of the delays
+- Add the parameter width to aud.effects.stereo_delay and aud.effects.tempo_delay
+- Add AudStereoDelay.width and AudTempoDelay.width, 1 by default as before
+
+### Changed
+
+- Move the index of bypass in both delays from 4 to 5; it stays the last parameter
+
 ## 1.1.2 - 2026-12-26
 
 ### Changed
