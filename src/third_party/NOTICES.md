@@ -57,9 +57,9 @@ license-003):
   from Csound, Soundpipe or Faust. Changed: the inverted dry/wet mix fixed
   (the original rendered `(1 - mix) * wet + mix * dry`, so mix 1 was dry;
   the port renders `(1 - mix) * dry + mix * wet`), a per-frame render with
-  the delay set in frames, the read position in double precision computed
-  per frame instead of a float index, the delay clamped to the buffer, and
-  a flush of values below 1e-15 against denormals.
+  the delay set in frames, a width of the ping-pong, the read position in
+  double precision computed per frame instead of a float index, the delay
+  clamped to the buffer, and a flush of values below 1e-15 against denormals.
 - `dunne_audio_kit/ModulatedDelay.h`, `ModulatedDelay.cpp`,
   `ModulatedDelay_Defines.h`, `ModulatedDelay_Typedefs.h`,
   `FunctionTable.h`, `FunctionTable.cpp`: AudioKit's own code with the same

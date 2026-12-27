@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Add a width to the ping-pong of the delays
+
+Add the parameter width to aud.effects.stereo_delay and aud.effects.tempo_delay
+Add AudStereoDelay.width and AudTempoDelay.width, 1 by default as before
+Move the index of bypass in both delays from 4 to 5; it stays the last parameter
+
 ## 1.1.2 - 2026-12-26
 
 ### Changed
@@ -67,6 +77,7 @@
 
 - Upgrade the git dependencies to their published versions
 
+
 ## 0.3.0 - 2026-10-28
 
 ### Changed
@@ -98,6 +109,7 @@
 - Drop the lock file of the example, the package lock covers it
 
 - Keep test within the test_api that flutter_test pins
+
 
 ## 0.2.4 - 2026-10-24
 

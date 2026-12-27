@@ -127,9 +127,13 @@ enum {
   AUD_STEREO_DELAY_PARAM_MIX = 2,
   // "ping_pong": 0 or 1; the echoes alternate between the sides.
   AUD_STEREO_DELAY_PARAM_PING_PONG = 3,
+  // "width": how far the echoes of the ping-pong go to the sides, 0 (all in
+  // the middle) to 1 (all the way); default 1. Without ping-pong it does
+  // nothing.
+  AUD_STEREO_DELAY_PARAM_WIDTH = 4,
   // "bypass": 0 or 1, see above; default 0.
-  AUD_STEREO_DELAY_PARAM_BYPASS = 4,
-  AUD_STEREO_DELAY_NUM_PARAMS = 5,
+  AUD_STEREO_DELAY_PARAM_BYPASS = 5,
+  AUD_STEREO_DELAY_NUM_PARAMS = 6,
 };
 
 // aud.effects.tempo_delay
@@ -143,9 +147,11 @@ enum {
   AUD_TEMPO_DELAY_PARAM_MIX = 2,
   // "ping_pong": 0 or 1; the echoes alternate between the sides.
   AUD_TEMPO_DELAY_PARAM_PING_PONG = 3,
+  // "width": as of the stereo delay, 0 to 1; default 1.
+  AUD_TEMPO_DELAY_PARAM_WIDTH = 4,
   // "bypass": 0 or 1, see above; default 0.
-  AUD_TEMPO_DELAY_PARAM_BYPASS = 4,
-  AUD_TEMPO_DELAY_NUM_PARAMS = 5,
+  AUD_TEMPO_DELAY_PARAM_BYPASS = 5,
+  AUD_TEMPO_DELAY_NUM_PARAMS = 6,
 };
 
 // The note values of the tempo delay, sorted by length; T is a triplet, D a

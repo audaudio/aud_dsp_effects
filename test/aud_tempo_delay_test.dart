@@ -73,6 +73,7 @@ void main() {
           AudTempoDelay.feedback: bindings.AUD_TEMPO_DELAY_PARAM_FEEDBACK,
           AudTempoDelay.mix: bindings.AUD_TEMPO_DELAY_PARAM_MIX,
           AudTempoDelay.pingPong: bindings.AUD_TEMPO_DELAY_PARAM_PING_PONG,
+          AudTempoDelay.width: bindings.AUD_TEMPO_DELAY_PARAM_WIDTH,
           AudTempoDelay.bypass: bindings.AUD_TEMPO_DELAY_PARAM_BYPASS,
         },
       );
@@ -119,6 +120,31 @@ void main() {
         AudTempoDelay.divisions.indexOf('1/4').toDouble(),
       );
       expect(echoFrame(graph), 19200);
+    });
+
+    test('moves the echoes of its ping-pong by the width', () {
+      final expected = {1.0: (1, 0), 0.5: (0.75, 0.25), 0.0: (0.5, 0.5)};
+      for (final MapEntry(key: width, value: (left, right))
+          in expected.entries) {
+        final (graph, node) = tempoDelay();
+        graph.setParam(node, AudTempoDelay.pingPong, 1);
+        graph.setParam(node, AudTempoDelay.width, width);
+        final input = Float32List(48000)..[0] = 1;
+        final out = AudOfflineRenderer(graph).render(
+          frames: 48000,
+          inputs: [
+            [input, input],
+          ],
+        )[0];
+        // A dotted eighth at 120 BPM, first left, then right.
+        expect(
+          [out[0][18000], out[1][18000], out[0][36000], out[1][36000]],
+          [
+            for (final x in [left, right, right, left]) closeTo(x, 1e-6),
+          ],
+          reason: 'at width $width',
+        );
+      }
     });
 
     test('plays at most maxSeconds for a longer division', () {

@@ -16,11 +16,13 @@ namespace aud_effects {
 
 AudDelayNode::AudDelayNode(const AudParamDescriptor* params,
                            uint32_t numParams, uint32_t feedback, uint32_t mix,
-                           uint32_t pingPong, double maxSeconds)
+                           uint32_t pingPong, uint32_t width,
+                           double maxSeconds)
     : AudEffectNode(params, numParams),
       feedback_(feedback),
       mix_(mix),
       pingPong_(pingPong),
+      width_(width),
       maxSeconds_(maxSeconds) {}
 
 int32_t AudDelayNode::allocate(const AudPrepareInfo& info, uint32_t,
@@ -34,6 +36,8 @@ int32_t AudDelayNode::allocate(const AudPrepareInfo& info, uint32_t,
   fresh->setPingPongMode(pingPongOn_);
   delay_.swap(fresh);
   glide_.setTime(kDelayGlideSeconds, rate);
+  widthLead_.setTime(kWidthGlideSeconds, rate);
+  widthGlide_.setTime(kWidthGlideSeconds, rate);
   return AUD_OK;
 }
 
@@ -57,6 +61,11 @@ void AudDelayNode::renderFrames(const AudProcessContext& context,
     const double seconds = time.at(i);
     return std::min(std::max(seconds, kMinDelaySeconds), maxSeconds_) * rate;
   };
+  // Without ping-pong the width is not heard, so there it does not glide.
+  if (snap_ || !pingPongOn_) {
+    widthLead_.reset(paramAt(width_, 0));
+    widthGlide_.reset(paramAt(width_, 0));
+  }
   if (snap_) {
     glide_.reset(delayAt(0));
     snap_ = false;
@@ -74,6 +83,10 @@ void AudDelayNode::renderFrames(const AudProcessContext& context,
     delay_->setDelaySamples(glide_.next(delayAt(i)));
     delay_->setFeedback(paramAt(feedback_, i));
     delay_->setDryWetMix(paramAt(mix_, i));
+    if (pingPong) {
+      const double lead = widthLead_.next(paramAt(width_, i));
+      delay_->setPingPongWidth(static_cast<float>(widthGlide_.next(lead)));
+    }
     float left = 0.0f;
     float right = 0.0f;
     delay_->renderFrame(dryLeft, dryRight, left, right);
@@ -105,6 +118,7 @@ AudStereoDelayNode::AudStereoDelayNode(const AudNodeDescriptor*,
                    AUD_STEREO_DELAY_PARAM_FEEDBACK,
                    AUD_STEREO_DELAY_PARAM_MIX,
                    AUD_STEREO_DELAY_PARAM_PING_PONG,
+                   AUD_STEREO_DELAY_PARAM_WIDTH,
                    kStereoDelayParams[AUD_STEREO_DELAY_PARAM_TIME].max_value) {
 }
 

@@ -36,6 +36,10 @@ abstract final class AudTempoDelay {
   /// Whether the echoes alternate between the sides, 0 or 1; default 0.
   static const String pingPong = 'ping_pong';
 
+  /// How far the echoes of [pingPong] go to the sides, from 0, all in the
+  /// middle, to 1, all the way; default 1. As the width of `AudStereoDelay`.
+  static const String width = 'width';
+
   /// Whether the node hands its input through, 0 or 1; default 0. The switch
   /// fades over 5 ms and keeps the latency; a bypassed node forgets its state.
   static const String bypass = 'bypass';
@@ -46,6 +50,7 @@ abstract final class AudTempoDelay {
     feedback,
     mix,
     pingPong,
+    width,
     bypass,
   ];
 
@@ -68,6 +73,7 @@ abstract final class AudTempoDelay {
     ),
     AudParamDescriptor(id: mix, name: 'Mix', defaultValue: 0.25, ramped: true),
     AudParamDescriptor(id: pingPong, name: 'Ping-pong', boolean: true),
+    AudParamDescriptor(id: width, name: 'Width', defaultValue: 1, ramped: true),
     AudParamDescriptor(id: bypass, name: 'Bypass', boolean: true),
   ];
 

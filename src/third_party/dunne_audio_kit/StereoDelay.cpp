@@ -5,7 +5,8 @@
 // setDelaySamples() sets the delay in frames, and the mix is 0 dry, 1 wet
 // (the original's mix was inverted). init() keeps the sample rate and the
 // feedback set before it, which the lines' init() reset. <cmath> is
-// included for std::fmax.
+// included for std::fmax. setPingPongWidth() narrows the echoes of the
+// ping-pong behind the lines, so their feedback stays as it was.
 
 #include "StereoDelay.h"
 
@@ -37,6 +38,11 @@ namespace DunneCore
     {
         pingPongMode = pingPong;
         setFeedback(feedbackFraction);
+    }
+
+    void StereoDelay::setPingPongWidth(float fraction)
+    {
+        pingPongWidth = fraction;
     }
 
     void StereoDelay::setDelayMs(double delayMs)
@@ -71,6 +77,14 @@ namespace DunneCore
             float inputSample = 0.5f * (inLeft + inRight);
             leftSample = delayLine1.push(inputSample + feedbackFraction * delayLine2.getOutput());
             rightSample = delayLine2.push(leftSample);
+            // At full width the echoes stay as they are, to the bit.
+            if (pingPongWidth != 1.0f)
+            {
+                float middle = 0.5f * (leftSample + rightSample);
+                float side = 0.5f * pingPongWidth * (leftSample - rightSample);
+                leftSample = middle + side;
+                rightSample = middle - side;
+            }
         }
         else
         {

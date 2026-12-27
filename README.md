@@ -38,7 +38,7 @@ dependencies:
     git:
       url: git@github.com:audaudio/aud_dsp_effects.git
       tag_pattern: "{{version}}"
-    version: ^1.1.0
+    version: ^1.2.0
 ```
 
 An app depends on `aud_audio` and on the DSP packages it uses, and
@@ -81,6 +81,7 @@ void main() {
   graph.setParam(delay, AudStereoDelay.feedback, 0.15);
   graph.setParam(delay, AudStereoDelay.mix, 0.06);
   graph.setParam(delay, AudStereoDelay.pingPong, 1);
+  graph.setParam(delay, AudStereoDelay.width, 0.7);
   graph.setParam(plate, AudPlateReverb.mix, 0.15);
   graph.transaction(
     (tx) => tx
@@ -214,8 +215,9 @@ limiter, which an impulse rendered offline on the device confirms.
 
 - Oscillators and further modulation, which the description names, are
   planned in `aud_audio_pm`
-- A graph document that holds a parameter of version 1.1.0, such as
-  `bypass`, does not load with an older version of the package
+- A graph document that holds a parameter of a later version, such as
+  `bypass` of 1.1.0 or the `width` of the delays of 1.2.0, does not load
+  with an older version of the package
 - The gate and the compressor have no look-ahead: a fast peak gets through
   while the attack begins
 - The saturation delays the signal by 30 frames for its filters and reports
@@ -264,8 +266,8 @@ feedback.
 | --- | --- | --- | --- |
 | `aud.effects.freeverb` | `room_size` (0..1, 0.5), `damping` (0..1, 0.5), `width` (0..1, 1), `mix` (0..1, 0.25) | 0; until the longest comb decays by 60 dB, at most 30 s | Freeverb by Jezar at Dreampoint, public domain; tunings scaled from 44.1 kHz |
 | `aud.effects.plate` | `pre_delay` (s, 0..0.25, 0.02), `bandwidth` (0..1, 0.9995), `decay` (0..0.99, 0.5), `damping` (0..1, 0.0005), `mix` (0..1, 0.25) | 0; until the tank decays by 60 dB, at most 30 s | Own code from J. Dattorro, "Effect Design, Part 1", JAES 45(9), 1997; delays scaled from 29761 Hz |
-| `aud.effects.stereo_delay` | `time` (s, 0.001..2, 0.4), `feedback` (0..1, 0.3), `mix` (0..1, 0.25), `ping_pong` (0/1, 0) | 0; until the echoes decay by 60 dB, endless from feedback 0.999 | DunneAudioKit's StereoDelay, MIT, Copyright (c) 2021 AudioKit; mix no longer inverted |
-| `aud.effects.tempo_delay` | `division` (0..15, 8 = 1/8D), `feedback` (0..1, 0.3), `mix` (0..1, 0.25), `ping_pong` (0/1, 0) | 0; as the stereo delay | The stereo delay's lines; time = beats(division) · 60 / tempo of the transport (120 BPM without one), up to 4 s; longer divisions play 4 s and leave the beat |
+| `aud.effects.stereo_delay` | `time` (s, 0.001..2, 0.4), `feedback` (0..1, 0.3), `mix` (0..1, 0.25), `ping_pong` (0/1, 0), `width` (0..1, 1) | 0; until the echoes decay by 60 dB, endless from feedback 0.999 | DunneAudioKit's StereoDelay, MIT, Copyright (c) 2021 AudioKit; mix no longer inverted |
+| `aud.effects.tempo_delay` | `division` (0..15, 8 = 1/8D), `feedback` (0..1, 0.3), `mix` (0..1, 0.25), `ping_pong` (0/1, 0), `width` (0..1, 1) | 0; as the stereo delay | The stereo delay's lines; time = beats(division) · 60 / tempo of the transport (120 BPM without one), up to 4 s; longer divisions play 4 s and leave the beat |
 | `aud.effects.limiter` | `ceiling` (dBFS, -24..0, -1), `release` (s, 0.001..2, 0.1), `gain` (dB, -24..24, 0) | 1.5 ms (72 frames at 48 kHz) for both | Own code after Giannoulis, Massberg, Reiss, JAES 60(6), 2012, and Zoelzer, DAFX ch. 4 |
 | `aud.effects.tremolo` | `rate` (Hz, 0.1..20, 5), `depth` (0..1, 0.5) | 0; 0 | Own code |
 | `aud.effects.utility` | `gain` (dB, -24..24, 0), `invert_left`, `invert_right` (0/1, 0), `width` (0..2, 1), `low_cut_on` (0/1, 0), `low_cut` (Hz, 20..20000, 80), `low_cut_slope` (0 = 12 dB, 1 = 24 dB, 0), `high_cut_on` (0/1, 0), `high_cut` (Hz, 20..20000, 18000), `high_cut_slope` (as the low cut) | 0; until the cuts ring out | Own code; filters after Simper and Bristow-Johnson |
@@ -307,6 +309,14 @@ instead of clicking. The tempo delay reads the tempo of the segment at the
 start of every block; its divisions are sorted by length: 1/32, 1/16T,
 1/32D, 1/16, 1/8T, 1/16D, 1/8, 1/4T, 1/8D, 1/4, 1/2T, 1/4D, 1/2, 1/1T,
 1/2D, 1/1.
+
+In ping-pong the echoes of both delays alternate between the sides, and
+`width` says how far they go: at 1 all the way, at 0 they stay in the
+middle, half as loud on each side. What lies between moves them along a
+straight line, so the sum of both sides never changes. The width acts behind
+the delay lines: the dry signal, the times and the feedback stay as they are,
+and at 1 no sample differs from a delay without it. A jump glides within
+about 50 ms. Without ping-pong the width does nothing.
 
 The limiter applies the input gain, takes the gain each frame needs to
 stay below the ceiling - linked over all channels -, holds its minimum over
